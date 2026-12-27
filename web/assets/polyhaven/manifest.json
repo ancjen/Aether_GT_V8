@@ -1,0 +1,83 @@
+{
+  "license": "CC0 1.0 Public Domain (Poly Haven)",
+  "textures": {
+    "asphalt_pit_lane": {
+      "source": "https://polyhaven.com/a/asphalt_pit_lane",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/asphalt_pit_lane/asphalt_pit_lane_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/asphalt_pit_lane/asphalt_pit_lane_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/asphalt_pit_lane/asphalt_pit_lane_rough.jpg"
+      }
+    },
+    "asphalt_02": {
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/asphalt_02/asphalt_02_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/asphalt_02/asphalt_02_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/asphalt_02/asphalt_02_rough.jpg"
+      }
+    },
+    "precast_concrete_wall": {
+      "source": "https://polyhaven.com/a/precast_concrete_wall",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/precast_concrete_wall/precast_concrete_wall_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/precast_concrete_wall/precast_concrete_wall_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/precast_concrete_wall/precast_concrete_wall_rough.jpg"
+      }
+    },
+    "concrete_floor_painted": {
+      "source": "https://polyhaven.com/a/concrete_floor_painted",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/concrete_floor_painted/concrete_floor_painted_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/concrete_floor_painted/concrete_floor_painted_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/concrete_floor_painted/concrete_floor_painted_rough.jpg"
+      }
+    },
+    "marble_tiles": {
+      "source": "https://polyhaven.com/a/marble_tiles",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/marble_tiles/marble_tiles_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/marble_tiles/marble_tiles_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/marble_tiles/marble_tiles_rough.jpg"
+      }
+    },
+    "oak_veneer_01": {
+      "source": "https://polyhaven.com/a/oak_veneer_01",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/oak_veneer_01/oak_veneer_01_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/oak_veneer_01/oak_veneer_01_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/oak_veneer_01/oak_veneer_01_rough.jpg"
+      }
+    },
+    "metal_plate_02": {
+      "source": "https://polyhaven.com/a/metal_plate_02",
+      "maps": {
+        "diff": "./assets/polyhaven/textures/metal_plate_02/metal_plate_02_diff.jpg",
+        "nor_gl": "./assets/polyhaven/textures/metal_plate_02/metal_plate_02_nor_gl.jpg",
+        "rough": "./assets/polyhaven/textures/metal_plate_02/metal_plate_02_rough.jpg"
+      }
+    }
+  },
+  "hdris": {
+    "aerodynamics_workshop": {
+      "source": "https://polyhaven.com/a/aerodynamics_workshop",
+      "path": "./assets/polyhaven/hdris/aerodynamics_workshop_1k.hdr"
+    },
+    "shanghai_bund": {
+      "source": "https://polyhaven.com/a/shanghai_bund",
+      "path": "./assets/polyhaven/hdris/shanghai_bund_1k.hdr"
+    },
+    "kiara_6_afternoon": {
+      "source": "https://polyhaven.com/a/kiara_6_afternoon",
+      "path": "./assets/polyhaven/hdris/kiara_6_afternoon_1k.hdr"
+    },
+    "golden_bay": {
+      "source": "https://polyhaven.com/a/golden_bay",
+      "path": "./assets/polyhaven/hdris/golden_bay_1k.hdr"
+    },
+    "night_bridge": {
+      "source": "https://polyhaven.com/a/night_bridge",
+      "path": "./assets/polyhaven/hdris/night_bridge_1k.hdr"
+    }
+  }
+}

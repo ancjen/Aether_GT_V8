@@ -1,0 +1,4073 @@
+{
+  "modelName": "Aether GT-V8 Concept",
+  "blenderVersion": "5.3.0",
+  "objectCount": 152,
+  "totalRawQuads": 32353,
+  "totalMirroredCageQuads": 49484,
+  "totalSubdLv1Quads": 188264,
+  "pureQuadRatio": 1.0,
+  "dimensionsMeters": {
+    "length": 4.885,
+    "width": 2.16,
+    "bodyWidth": 2.09,
+    "height": 1.227,
+    "wheelbase": 2.74
+  },
+  "collections": [
+    {
+      "id": "01_Bodywork",
+      "label": "01_Bodywork · 空气动力学车身"
+    },
+    {
+      "id": "02_Cabin",
+      "label": "02_Cabin · 流线深色玻璃座舱"
+    },
+    {
+      "id": "03_Aero_Kit",
+      "label": "03_Aero_Kit · 前唇/尾翼/扩散器套件"
+    },
+    {
+      "id": "04_Lights_LED",
+      "label": "04_Lights_LED · 前后自发光 LED 灯组"
+    },
+    {
+      "id": "05_Wheels_Tires",
+      "label": "05_Wheels_Tires · 多辐轮毂轮胎与刹车"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Body_Hood_V8",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 609,
+      "mirroredCageQuads": 1218,
+      "subdLv1Quads": 4872,
+      "centroid": [
+        0.0,
+        0.6192,
+        1.3534
+      ],
+      "explodeOffset": [
+        0.0,
+        0.62,
+        0.42
+      ],
+      "cageFloatOffset": 0,
+      "cageFloatCount": 15048,
+      "subdFloatOffset": 15048,
+      "subdFloatCount": 59328
+    },
+    {
+      "name": "Body_Aero_Side_Flank",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1725,
+      "mirroredCageQuads": 3450,
+      "subdLv1Quads": 13800,
+      "centroid": [
+        0.0,
+        0.5921,
+        0.0284
+      ],
+      "explodeOffset": [
+        0.22,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 74376,
+      "cageFloatCount": 42576,
+      "subdFloatOffset": 116952,
+      "subdFloatCount": 167952
+    },
+    {
+      "name": "Body_Front_Nose_Brow",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 425,
+      "mirroredCageQuads": 850,
+      "subdLv1Quads": 3400,
+      "centroid": [
+        0.0,
+        0.3568,
+        2.2321
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 284904,
+      "cageFloatCount": 10602,
+      "subdFloatOffset": 295506,
+      "subdFloatCount": 41604
+    },
+    {
+      "name": "Body_Front_Lower_Fascia",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 231,
+      "mirroredCageQuads": 462,
+      "subdLv1Quads": 1848,
+      "centroid": [
+        0.0,
+        0.1201,
+        2.1222
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 337110,
+      "cageFloatCount": 5862,
+      "subdFloatOffset": 342972,
+      "subdFloatCount": 22812
+    },
+    {
+      "name": "Body_Front_Intake_Dividers",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 35,
+      "mirroredCageQuads": 188,
+      "subdLv1Quads": 752,
+      "centroid": [
+        0.0,
+        0.2193,
+        2.2125
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 365784,
+      "cageFloatCount": 2256,
+      "subdFloatOffset": 368040,
+      "subdFloatCount": 9024
+    },
+    {
+      "name": "Body_Rear_Deck_Spine",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 425,
+      "mirroredCageQuads": 850,
+      "subdLv1Quads": 3400,
+      "centroid": [
+        0.0,
+        0.7955,
+        -1.426
+      ],
+      "explodeOffset": [
+        0.0,
+        0.45,
+        -0.25
+      ],
+      "cageFloatOffset": 377064,
+      "cageFloatCount": 10554,
+      "subdFloatOffset": 387618,
+      "subdFloatCount": 41508
+    },
+    {
+      "name": "Body_Flying_Buttress",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_CarPaint_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 228,
+      "mirroredCageQuads": 456,
+      "subdLv1Quads": 1824,
+      "centroid": [
+        0.0,
+        0.9592,
+        -1.035
+      ],
+      "explodeOffset": [
+        0.24,
+        0.52,
+        -0.18
+      ],
+      "cageFloatOffset": 429126,
+      "cageFloatCount": 5616,
+      "subdFloatOffset": 434742,
+      "subdFloatCount": 22176
+    },
+    {
+      "name": "Body_Underfloor_Chassis",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 253,
+      "mirroredCageQuads": 1102,
+      "subdLv1Quads": 4408,
+      "centroid": [
+        0.0,
+        0.1202,
+        0.0703
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.45,
+        0.0
+      ],
+      "cageFloatOffset": 456918,
+      "cageFloatCount": 13224,
+      "subdFloatOffset": 470142,
+      "subdFloatCount": 52896
+    },
+    {
+      "name": "Body_Windshield_Cowl_Trim",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 45,
+      "mirroredCageQuads": 90,
+      "subdLv1Quads": 360,
+      "centroid": [
+        0.0,
+        0.7265,
+        0.4767
+      ],
+      "explodeOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 523038,
+      "cageFloatCount": 1218,
+      "subdFloatOffset": 524256,
+      "subdFloatCount": 4596
+    },
+    {
+      "name": "Body_Wheelhouse_Front",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 147,
+      "mirroredCageQuads": 294,
+      "subdLv1Quads": 1176,
+      "centroid": [
+        0.0,
+        0.4483,
+        1.4455
+      ],
+      "explodeOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 528852,
+      "cageFloatCount": 3864,
+      "subdFloatOffset": 532716,
+      "subdFloatCount": 14784
+    },
+    {
+      "name": "Body_Wheelhouse_Rear",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 147,
+      "mirroredCageQuads": 294,
+      "subdLv1Quads": 1176,
+      "centroid": [
+        0.0,
+        0.4716,
+        -1.2942
+      ],
+      "explodeOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 547500,
+      "cageFloatCount": 3864,
+      "subdFloatOffset": 551364,
+      "subdFloatCount": 14784
+    },
+    {
+      "name": "Body_Front_Grille_Cavity",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 117,
+      "mirroredCageQuads": 234,
+      "subdLv1Quads": 936,
+      "centroid": [
+        0.0,
+        0.28,
+        2.0471
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 566148,
+      "cageFloatCount": 3018,
+      "subdFloatOffset": 569166,
+      "subdFloatCount": 11652
+    },
+    {
+      "name": "Body_Front_Radiator_Core",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Radiator_Aluminum",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 66,
+      "mirroredCageQuads": 126,
+      "subdLv1Quads": 504,
+      "centroid": [
+        0.0,
+        0.2,
+        2.2124
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 580818,
+      "cageFloatCount": 1440,
+      "subdFloatOffset": 582258,
+      "subdFloatCount": 5904
+    },
+    {
+      "name": "Body_Front_Grille_Slats",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 24,
+      "mirroredCageQuads": 44,
+      "subdLv1Quads": 176,
+      "centroid": [
+        0.0,
+        0.205,
+        2.2767
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 588162,
+      "cageFloatCount": 480,
+      "subdFloatOffset": 588642,
+      "subdFloatCount": 2016
+    },
+    {
+      "name": "Body_Rear_Tail_Cavity",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 135,
+      "mirroredCageQuads": 270,
+      "subdLv1Quads": 1080,
+      "centroid": [
+        0.0,
+        0.5015,
+        -2.1841
+      ],
+      "explodeOffset": [
+        0.0,
+        0.05,
+        -0.55
+      ],
+      "cageFloatOffset": 590658,
+      "cageFloatCount": 3474,
+      "subdFloatOffset": 594132,
+      "subdFloatCount": 13428
+    },
+    {
+      "name": "Body_Rear_Vent_Louvers",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 24,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.0,
+        0.4575,
+        -2.192
+      ],
+      "explodeOffset": [
+        0.0,
+        0.05,
+        -0.55
+      ],
+      "cageFloatOffset": 607560,
+      "cageFloatCount": 576,
+      "subdFloatOffset": 608136,
+      "subdFloatCount": 2304
+    },
+    {
+      "name": "Body_Side_Exhaust_Pipe_1",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Exhaust_Titanium",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 112,
+      "mirroredCageQuads": 512,
+      "subdLv1Quads": 2048,
+      "centroid": [
+        0.0,
+        0.142,
+        0.929
+      ],
+      "explodeOffset": [
+        0.22,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 610440,
+      "cageFloatCount": 6144,
+      "subdFloatOffset": 616584,
+      "subdFloatCount": 24576
+    },
+    {
+      "name": "Body_Side_Exhaust_Pipe_2",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Exhaust_Titanium",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 112,
+      "mirroredCageQuads": 512,
+      "subdLv1Quads": 2048,
+      "centroid": [
+        0.0,
+        0.142,
+        0.839
+      ],
+      "explodeOffset": [
+        0.22,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 641160,
+      "cageFloatCount": 6144,
+      "subdFloatOffset": 647304,
+      "subdFloatCount": 24576
+    },
+    {
+      "name": "Body_Side_Exhaust_Bezel",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.142,
+        0.892
+      ],
+      "explodeOffset": [
+        0.22,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 671880,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 672024,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Body_Engine_V8_CamCovers",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 30,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        0.0,
+        0.4614,
+        1.06
+      ],
+      "explodeOffset": [
+        0.0,
+        0.18,
+        0.12
+      ],
+      "cageFloatOffset": 672600,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 673320,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Body_Engine_V8_CarbonPlenums",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.511,
+        1.1
+      ],
+      "explodeOffset": [
+        0.0,
+        0.18,
+        0.12
+      ],
+      "cageFloatOffset": 676200,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 676344,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Body_Engine_V8_HotV_Turbos",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Exhaust_Titanium",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 18,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        0.0,
+        0.4253,
+        1.0633
+      ],
+      "explodeOffset": [
+        0.0,
+        0.18,
+        0.12
+      ],
+      "cageFloatOffset": 676920,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 677352,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Body_Engine_Carbon_XBrace",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 16,
+      "mirroredCageQuads": 32,
+      "subdLv1Quads": 128,
+      "centroid": [
+        0.0,
+        0.5537,
+        1.1765
+      ],
+      "explodeOffset": [
+        0.0,
+        0.18,
+        0.12
+      ],
+      "cageFloatOffset": 679080,
+      "cageFloatCount": 480,
+      "subdFloatOffset": 679560,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Body_Endurance_FuelCap",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 100,
+      "mirroredCageQuads": 100,
+      "subdLv1Quads": 400,
+      "centroid": [
+        0.7653,
+        0.8435,
+        -1.08
+      ],
+      "explodeOffset": [
+        0.0,
+        0.45,
+        -0.25
+      ],
+      "cageFloatOffset": 681288,
+      "cageFloatCount": 1320,
+      "subdFloatOffset": 682608,
+      "subdFloatCount": 5040
+    },
+    {
+      "name": "Body_FIA_TowHook_Front",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 144,
+      "mirroredCageQuads": 144,
+      "subdLv1Quads": 576,
+      "centroid": [
+        0.3669,
+        0.195,
+        2.3781
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 687648,
+      "cageFloatCount": 1776,
+      "subdFloatOffset": 689424,
+      "subdFloatCount": 7008
+    },
+    {
+      "name": "Body_FIA_TowHook_Rear",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 144,
+      "mirroredCageQuads": 144,
+      "subdLv1Quads": 576,
+      "centroid": [
+        -0.5131,
+        0.305,
+        -2.3681
+      ],
+      "explodeOffset": [
+        0.0,
+        0.05,
+        -0.55
+      ],
+      "cageFloatOffset": 696432,
+      "cageFloatCount": 1776,
+      "subdFloatOffset": 698208,
+      "subdFloatCount": 7008
+    },
+    {
+      "name": "Body_Hood_AeroCatch_Bezels",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.548,
+        1.945
+      ],
+      "explodeOffset": [
+        0.0,
+        0.62,
+        0.42
+      ],
+      "cageFloatOffset": 705216,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 705360,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Body_Hood_AeroCatch_Pins",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.553,
+        1.945
+      ],
+      "explodeOffset": [
+        0.0,
+        0.62,
+        0.42
+      ],
+      "cageFloatOffset": 705936,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 706080,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Body_Door_Handles_Flush",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 77,
+      "mirroredCageQuads": 154,
+      "subdLv1Quads": 616,
+      "centroid": [
+        0.0,
+        0.6639,
+        -0.215
+      ],
+      "explodeOffset": [
+        0.22,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 706656,
+      "cageFloatCount": 2064,
+      "subdFloatOffset": 708720,
+      "subdFloatCount": 7824
+    },
+    {
+      "name": "Body_Emblem_Front_Base",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 19,
+      "mirroredCageQuads": 19,
+      "subdLv1Quads": 76,
+      "centroid": [
+        0.0,
+        0.386,
+        2.3104
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 716544,
+      "cageFloatCount": 252,
+      "subdFloatOffset": 716796,
+      "subdFloatCount": 960
+    },
+    {
+      "name": "Body_Emblem_Front_Crest",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 56,
+      "mirroredCageQuads": 56,
+      "subdLv1Quads": 224,
+      "centroid": [
+        -0.0,
+        0.3859,
+        2.3137
+      ],
+      "explodeOffset": [
+        0.0,
+        0.06,
+        0.65
+      ],
+      "cageFloatOffset": 717756,
+      "cageFloatCount": 672,
+      "subdFloatOffset": 718428,
+      "subdFloatCount": 2688
+    },
+    {
+      "name": "Body_Emblem_Rear_Wordmark",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [],
+      "baseRawQuads": 777,
+      "mirroredCageQuads": 655,
+      "subdLv1Quads": 655,
+      "centroid": [
+        -0.0356,
+        0.6074,
+        -2.2571
+      ],
+      "explodeOffset": [
+        0.0,
+        0.05,
+        -0.55
+      ],
+      "cageFloatOffset": 721116,
+      "cageFloatCount": 8958,
+      "subdFloatOffset": 730074,
+      "subdFloatCount": 8958
+    },
+    {
+      "name": "Body_Badge_Fender_V8_L",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [],
+      "baseRawQuads": 1393,
+      "mirroredCageQuads": 1283,
+      "subdLv1Quads": 1283,
+      "centroid": [
+        -0.8793,
+        0.6482,
+        0.8307
+      ],
+      "explodeOffset": [
+        -0.26,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 739032,
+      "cageFloatCount": 16386,
+      "subdFloatOffset": 755418,
+      "subdFloatCount": 16386
+    },
+    {
+      "name": "Body_Badge_Fender_Accent_L",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        -0.8802,
+        0.648,
+        0.8468
+      ],
+      "explodeOffset": [
+        -0.26,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 771804,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 771876,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Body_Badge_Fender_V8_R",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [],
+      "baseRawQuads": 1393,
+      "mirroredCageQuads": 1283,
+      "subdLv1Quads": 1283,
+      "centroid": [
+        0.8787,
+        0.6482,
+        0.8192
+      ],
+      "explodeOffset": [
+        0.26,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 772164,
+      "cageFloatCount": 16386,
+      "subdFloatOffset": 788550,
+      "subdFloatCount": 16386
+    },
+    {
+      "name": "Body_Badge_Fender_Accent_R",
+      "collection": "01_Bodywork",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.8777,
+        0.6479,
+        0.8031
+      ],
+      "explodeOffset": [
+        0.26,
+        0.12,
+        0.0
+      ],
+      "cageFloatOffset": 804936,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 805008,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Cabin_Glass_Canopy",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cabin_Dark_Glass",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 425,
+      "mirroredCageQuads": 1818,
+      "subdLv1Quads": 7272,
+      "centroid": [
+        -0.0,
+        0.919,
+        -0.509
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 805296,
+      "cageFloatCount": 21816,
+      "subdFloatOffset": 827112,
+      "subdFloatCount": 87264
+    },
+    {
+      "name": "Cabin_Roof_Panel",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 221,
+      "mirroredCageQuads": 442,
+      "subdLv1Quads": 1768,
+      "centroid": [
+        0.0,
+        1.0112,
+        -0.5153
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 914376,
+      "cageFloatCount": 5562,
+      "subdFloatOffset": 919938,
+      "subdFloatCount": 21732
+    },
+    {
+      "name": "Cabin_Pillars_Trim",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 115,
+      "mirroredCageQuads": 572,
+      "subdLv1Quads": 2288,
+      "centroid": [
+        0.0,
+        0.8033,
+        -0.5416
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 941670,
+      "cageFloatCount": 6864,
+      "subdFloatOffset": 948534,
+      "subdFloatCount": 27456
+    },
+    {
+      "name": "Cabin_Mirror_Stalks",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 90,
+      "mirroredCageQuads": 180,
+      "subdLv1Quads": 720,
+      "centroid": [
+        0.0,
+        0.79,
+        0.2925
+      ],
+      "explodeOffset": [
+        0.45,
+        0.32,
+        0.05
+      ],
+      "cageFloatOffset": 975990,
+      "cageFloatCount": 2280,
+      "subdFloatOffset": 978270,
+      "subdFloatCount": 8880
+    },
+    {
+      "name": "Cabin_Aero_Mirror_Pods",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 108,
+      "mirroredCageQuads": 216,
+      "subdLv1Quads": 864,
+      "centroid": [
+        0.0,
+        0.8405,
+        0.2537
+      ],
+      "explodeOffset": [
+        0.45,
+        0.32,
+        0.05
+      ],
+      "cageFloatOffset": 987150,
+      "cageFloatCount": 2736,
+      "subdFloatOffset": 989886,
+      "subdFloatCount": 10656
+    },
+    {
+      "name": "Cabin_Mirror_Glass",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Mirror_Reflective",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 25,
+      "mirroredCageQuads": 50,
+      "subdLv1Quads": 200,
+      "centroid": [
+        0.0,
+        0.8406,
+        0.2313
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 1000542,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 1001262,
+      "subdFloatCount": 2640
+    },
+    {
+      "name": "Cabin_Cockpit_Tub_Dash",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Alcantara",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 117,
+      "mirroredCageQuads": 234,
+      "subdLv1Quads": 936,
+      "centroid": [
+        0.0,
+        0.4739,
+        -0.255
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1003902,
+      "cageFloatCount": 2994,
+      "subdFloatOffset": 1006896,
+      "subdFloatCount": 11604
+    },
+    {
+      "name": "Cabin_GT3_Bucket_Seats",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 180,
+      "mirroredCageQuads": 828,
+      "subdLv1Quads": 3312,
+      "centroid": [
+        0.0,
+        0.5475,
+        -0.2748
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1018500,
+      "cageFloatCount": 9936,
+      "subdFloatOffset": 1028436,
+      "subdFloatCount": 39744
+    },
+    {
+      "name": "Cabin_GT3_Seat_Cushions",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Alcantara_Pad",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 54,
+      "mirroredCageQuads": 108,
+      "subdLv1Quads": 432,
+      "centroid": [
+        0.0,
+        0.6099,
+        -0.3068
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1068180,
+      "cageFloatCount": 1296,
+      "subdFloatOffset": 1069476,
+      "subdFloatCount": 5184
+    },
+    {
+      "name": "Cabin_GT3_Steering_Yoke",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 36,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        -0.235,
+        0.679,
+        0.0837
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1074660,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 1075092,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Cabin_Steering_Wheel_Grips",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Alcantara_Pad",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 280,
+      "mirroredCageQuads": 280,
+      "subdLv1Quads": 1120,
+      "centroid": [
+        -0.235,
+        0.678,
+        0.068
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1076820,
+      "cageFloatCount": 3480,
+      "subdFloatOffset": 1080300,
+      "subdFloatCount": 13680
+    },
+    {
+      "name": "Cabin_Center_Wiper",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.0,
+        0.9016,
+        0.31
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 1093980,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 1094052,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Cabin_GT3_RollCage_Hoops",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 40,
+      "mirroredCageQuads": 80,
+      "subdLv1Quads": 320,
+      "centroid": [
+        0.0,
+        0.792,
+        -0.168
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1094340,
+      "cageFloatCount": 1080,
+      "subdFloatOffset": 1095420,
+      "subdFloatCount": 4080
+    },
+    {
+      "name": "Cabin_GT3_RollCage_MainBar",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 20,
+      "mirroredCageQuads": 20,
+      "subdLv1Quads": 80,
+      "centroid": [
+        0.0,
+        1.0,
+        -0.54
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1099500,
+      "cageFloatCount": 300,
+      "subdFloatOffset": 1099800,
+      "subdFloatCount": 1080
+    },
+    {
+      "name": "Cabin_GT3_RollCage_XBrace",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 16,
+      "mirroredCageQuads": 32,
+      "subdLv1Quads": 128,
+      "centroid": [
+        0.0,
+        0.7733,
+        -0.6033
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1100880,
+      "cageFloatCount": 480,
+      "subdFloatOffset": 1101360,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Cabin_GT3_RollCage_HarnessBar",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 20,
+      "mirroredCageQuads": 20,
+      "subdLv1Quads": 80,
+      "centroid": [
+        0.0,
+        0.725,
+        -0.57
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1103088,
+      "cageFloatCount": 300,
+      "subdFloatOffset": 1103388,
+      "subdFloatCount": 1080
+    },
+    {
+      "name": "Cabin_GT3_RollCage_DoorBars",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 16,
+      "mirroredCageQuads": 32,
+      "subdLv1Quads": 128,
+      "centroid": [
+        0.0,
+        0.555,
+        -0.16
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1104468,
+      "cageFloatCount": 480,
+      "subdFloatOffset": 1104948,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Cabin_Telemetry_Display",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Dash_Screen",
+      "modifiers": [],
+      "baseRawQuads": 1,
+      "mirroredCageQuads": 1,
+      "subdLv1Quads": 1,
+      "centroid": [
+        -0.235,
+        0.718,
+        0.164
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1106676,
+      "cageFloatCount": 24,
+      "subdFloatOffset": 1106700,
+      "subdFloatCount": 24
+    },
+    {
+      "name": "Cabin_Center_Telemetry_Screen",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Center_Screen",
+      "modifiers": [],
+      "baseRawQuads": 1,
+      "mirroredCageQuads": 1,
+      "subdLv1Quads": 1,
+      "centroid": [
+        0.0,
+        0.734,
+        0.168
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1106724,
+      "cageFloatCount": 24,
+      "subdFloatOffset": 1106748,
+      "subdFloatCount": 24
+    },
+    {
+      "name": "Cabin_Rearview_Digital_Screen",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Telemetry_LED",
+      "modifiers": [],
+      "baseRawQuads": 1,
+      "mirroredCageQuads": 1,
+      "subdLv1Quads": 1,
+      "centroid": [
+        0.0,
+        0.968,
+        0.125
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1106772,
+      "cageFloatCount": 24,
+      "subdFloatOffset": 1106796,
+      "subdFloatCount": 24
+    },
+    {
+      "name": "Cabin_Center_Console_And_Trim",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 78,
+      "mirroredCageQuads": 78,
+      "subdLv1Quads": 312,
+      "centroid": [
+        -0.0542,
+        0.6894,
+        0.1077
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1106820,
+      "cageFloatCount": 936,
+      "subdFloatOffset": 1107756,
+      "subdFloatCount": 3744
+    },
+    {
+      "name": "Cabin_Door_Armrests_Alcantara",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Alcantara_Pad",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 24,
+      "mirroredCageQuads": 24,
+      "subdLv1Quads": 96,
+      "centroid": [
+        0.0,
+        0.5635,
+        -0.02
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1111500,
+      "cageFloatCount": 288,
+      "subdFloatOffset": 1111788,
+      "subdFloatCount": 1152
+    },
+    {
+      "name": "Cabin_Ambient_Accent_Line",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_Telemetry_LED",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 18,
+      "mirroredCageQuads": 18,
+      "subdLv1Quads": 72,
+      "centroid": [
+        0.0733,
+        0.6267,
+        -0.0393
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1112940,
+      "cageFloatCount": 216,
+      "subdFloatOffset": 1113156,
+      "subdFloatCount": 864
+    },
+    {
+      "name": "Cabin_Racing_Harness_And_RedTrim",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Harness_Webbing",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 140,
+      "mirroredCageQuads": 140,
+      "subdLv1Quads": 560,
+      "centroid": [
+        0.0,
+        0.6015,
+        -0.3158
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1114020,
+      "cageFloatCount": 1680,
+      "subdFloatOffset": 1115700,
+      "subdFloatCount": 6720
+    },
+    {
+      "name": "Cabin_Red_Anodized_Hardware",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 140,
+      "mirroredCageQuads": 140,
+      "subdLv1Quads": 560,
+      "centroid": [
+        0.0563,
+        0.5565,
+        0.104
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1122420,
+      "cageFloatCount": 1860,
+      "subdFloatOffset": 1124280,
+      "subdFloatCount": 7080
+    },
+    {
+      "name": "Cabin_CNC_Shifter_Paddles_Pedals",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1060,
+      "mirroredCageQuads": 1060,
+      "subdLv1Quads": 4240,
+      "centroid": [
+        -0.0048,
+        0.6336,
+        0.0508
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1131360,
+      "cageFloatCount": 14076,
+      "subdFloatOffset": 1145436,
+      "subdFloatCount": 53592
+    },
+    {
+      "name": "Cabin_Wheel_RPM_ShiftLEDs",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Cockpit_RPM_Green",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 42,
+      "mirroredCageQuads": 42,
+      "subdLv1Quads": 168,
+      "centroid": [
+        -0.235,
+        0.746,
+        0.058
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "cageFloatOffset": 1199028,
+      "cageFloatCount": 504,
+      "subdFloatOffset": 1199532,
+      "subdFloatCount": 2016
+    },
+    {
+      "name": "Cabin_Roof_Telemetry_SharkFin",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 45,
+      "mirroredCageQuads": 90,
+      "subdLv1Quads": 360,
+      "centroid": [
+        0.0,
+        1.1135,
+        -0.5897
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 1201548,
+      "cageFloatCount": 1188,
+      "subdFloatOffset": 1202736,
+      "subdFloatCount": 4536
+    },
+    {
+      "name": "Cabin_Roof_Pitot_Probe",
+      "collection": "02_Cabin",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 16,
+      "mirroredCageQuads": 16,
+      "subdLv1Quads": 64,
+      "centroid": [
+        0.0,
+        1.1643,
+        -0.3133
+      ],
+      "explodeOffset": [
+        0.0,
+        0.78,
+        0.08
+      ],
+      "cageFloatOffset": 1207272,
+      "cageFloatCount": 240,
+      "subdFloatOffset": 1207512,
+      "subdFloatCount": 864
+    },
+    {
+      "name": "Aero_Front_Splitter",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 207,
+      "mirroredCageQuads": 938,
+      "subdLv1Quads": 3752,
+      "centroid": [
+        0.0,
+        0.0813,
+        2.1048
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        0.95
+      ],
+      "cageFloatOffset": 1208376,
+      "cageFloatCount": 11256,
+      "subdFloatOffset": 1219632,
+      "subdFloatCount": 45024
+    },
+    {
+      "name": "Aero_Front_Canard_1",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 63,
+      "mirroredCageQuads": 316,
+      "subdLv1Quads": 1264,
+      "centroid": [
+        -0.0,
+        0.1834,
+        1.9327
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        0.95
+      ],
+      "cageFloatOffset": 1264656,
+      "cageFloatCount": 3792,
+      "subdFloatOffset": 1268448,
+      "subdFloatCount": 15168
+    },
+    {
+      "name": "Aero_Front_Canard_2",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 63,
+      "mirroredCageQuads": 316,
+      "subdLv1Quads": 1264,
+      "centroid": [
+        -0.0,
+        0.2434,
+        1.9452
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        0.95
+      ],
+      "cageFloatOffset": 1283616,
+      "cageFloatCount": 3792,
+      "subdFloatOffset": 1287408,
+      "subdFloatCount": 15168
+    },
+    {
+      "name": "Aero_Hood_V8_Louvers",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 24,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.0,
+        0.604,
+        1.389
+      ],
+      "explodeOffset": [
+        0.0,
+        0.72,
+        0.42
+      ],
+      "cageFloatOffset": 1302576,
+      "cageFloatCount": 576,
+      "subdFloatOffset": 1303152,
+      "subdFloatCount": 2304
+    },
+    {
+      "name": "Aero_Fender_GT3_Louvers",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 30,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        0.0,
+        0.7184,
+        1.4125
+      ],
+      "explodeOffset": [
+        0.25,
+        0.48,
+        0.2
+      ],
+      "cageFloatOffset": 1305456,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 1306176,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Aero_Side_Skirts",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 187,
+      "mirroredCageQuads": 860,
+      "subdLv1Quads": 3440,
+      "centroid": [
+        0.0,
+        0.0812,
+        0.065
+      ],
+      "explodeOffset": [
+        0.48,
+        -0.14,
+        0.0
+      ],
+      "cageFloatOffset": 1309056,
+      "cageFloatCount": 10320,
+      "subdFloatOffset": 1319376,
+      "subdFloatCount": 41280
+    },
+    {
+      "name": "Aero_Dorsal_Spine_Fin",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 77,
+      "mirroredCageQuads": 190,
+      "subdLv1Quads": 760,
+      "centroid": [
+        -0.0035,
+        0.8892,
+        -1.4395
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1360656,
+      "cageFloatCount": 2280,
+      "subdFloatOffset": 1362936,
+      "subdFloatCount": 9120
+    },
+    {
+      "name": "Aero_Rear_Wing_Mainplane",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 272,
+      "mirroredCageQuads": 544,
+      "subdLv1Quads": 2176,
+      "centroid": [
+        0.0,
+        1.1159,
+        -2.1833
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1372056,
+      "cageFloatCount": 6624,
+      "subdFloatOffset": 1378680,
+      "subdFloatCount": 26304
+    },
+    {
+      "name": "Aero_Rear_Wing_UpperFlap",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 204,
+      "mirroredCageQuads": 408,
+      "subdLv1Quads": 1632,
+      "centroid": [
+        0.0,
+        1.1585,
+        -2.3456
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1404984,
+      "cageFloatCount": 4968,
+      "subdFloatOffset": 1409952,
+      "subdFloatCount": 19728
+    },
+    {
+      "name": "Aero_Rear_Wing_SwanNeck_Pylons",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Paint_Obsidian_Metallic",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 228,
+      "mirroredCageQuads": 456,
+      "subdLv1Quads": 1824,
+      "centroid": [
+        0.0,
+        1.0225,
+        -1.9893
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1429680,
+      "cageFloatCount": 5616,
+      "subdFloatOffset": 1435296,
+      "subdFloatCount": 22176
+    },
+    {
+      "name": "Aero_Rear_Wing_Endplates",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 81,
+      "mirroredCageQuads": 396,
+      "subdLv1Quads": 1584,
+      "centroid": [
+        -0.0,
+        1.0602,
+        -2.2375
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1457472,
+      "cageFloatCount": 4752,
+      "subdFloatOffset": 1462224,
+      "subdFloatCount": 19008
+    },
+    {
+      "name": "Aero_Rear_Diffuser_Tunnel",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 299,
+      "mirroredCageQuads": 1314,
+      "subdLv1Quads": 5256,
+      "centroid": [
+        0.0,
+        0.2024,
+        -1.947
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1481232,
+      "cageFloatCount": 15768,
+      "subdFloatOffset": 1497000,
+      "subdFloatCount": 63072
+    },
+    {
+      "name": "Aero_Diffuser_Strake_1",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 77,
+      "mirroredCageQuads": 380,
+      "subdLv1Quads": 1520,
+      "centroid": [
+        0.0,
+        0.1549,
+        -2.0144
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1560072,
+      "cageFloatCount": 4560,
+      "subdFloatOffset": 1564632,
+      "subdFloatCount": 18240
+    },
+    {
+      "name": "Aero_Diffuser_Strake_2",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 77,
+      "mirroredCageQuads": 380,
+      "subdLv1Quads": 1520,
+      "centroid": [
+        0.0,
+        0.1559,
+        -1.9969
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1582872,
+      "cageFloatCount": 4560,
+      "subdFloatOffset": 1587432,
+      "subdFloatCount": 18240
+    },
+    {
+      "name": "Aero_Diffuser_Strake_3",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 77,
+      "mirroredCageQuads": 380,
+      "subdLv1Quads": 1520,
+      "centroid": [
+        0.0,
+        0.1569,
+        -1.9794
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1605672,
+      "cageFloatCount": 4560,
+      "subdFloatOffset": 1610232,
+      "subdFloatCount": 18240
+    },
+    {
+      "name": "Aero_Rear_Titanium_Exhausts",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Exhaust_Titanium",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 180,
+      "mirroredCageQuads": 800,
+      "subdLv1Quads": 3200,
+      "centroid": [
+        0.0,
+        0.435,
+        -2.2199
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1628472,
+      "cageFloatCount": 9600,
+      "subdFloatOffset": 1638072,
+      "subdFloatCount": 38400
+    },
+    {
+      "name": "Aero_Splitter_TieRods",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 20,
+      "mirroredCageQuads": 40,
+      "subdLv1Quads": 160,
+      "centroid": [
+        0.0,
+        0.204,
+        2.3813
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        0.95
+      ],
+      "cageFloatOffset": 1676472,
+      "cageFloatCount": 600,
+      "subdFloatOffset": 1677072,
+      "subdFloatCount": 2160
+    },
+    {
+      "name": "Aero_Splitter_RedPinstripe",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 126,
+      "mirroredCageQuads": 252,
+      "subdLv1Quads": 1008,
+      "centroid": [
+        0.0,
+        0.0763,
+        2.2372
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        0.95
+      ],
+      "cageFloatOffset": 1679232,
+      "cageFloatCount": 3060,
+      "subdFloatOffset": 1682292,
+      "subdFloatCount": 12168
+    },
+    {
+      "name": "Aero_Skirt_RedPinstripe",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 84,
+      "mirroredCageQuads": 168,
+      "subdLv1Quads": 672,
+      "centroid": [
+        0.0,
+        0.078,
+        0.065
+      ],
+      "explodeOffset": [
+        0.48,
+        -0.14,
+        0.0
+      ],
+      "cageFloatOffset": 1694460,
+      "cageFloatCount": 2088,
+      "subdFloatOffset": 1696548,
+      "subdFloatCount": 8208
+    },
+    {
+      "name": "Aero_Diffuser_RedPinstripe",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Accent_Racing_Red",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 126,
+      "mirroredCageQuads": 252,
+      "subdLv1Quads": 1008,
+      "centroid": [
+        0.0,
+        0.35,
+        -2.3542
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1704756,
+      "cageFloatCount": 3096,
+      "subdFloatOffset": 1707852,
+      "subdFloatCount": 12240
+    },
+    {
+      "name": "Aero_Wing_CNC_Hardware",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 24,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.0,
+        1.143,
+        -2.2163
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1720092,
+      "cageFloatCount": 576,
+      "subdFloatOffset": 1720668,
+      "subdFloatCount": 2304
+    },
+    {
+      "name": "Aero_Wing_DRS_Pod",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.0,
+        1.148,
+        -2.265
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1722972,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 1723044,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Aero_Rear_Diffuser_HeatShield",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.0,
+        0.435,
+        -2.208
+      ],
+      "explodeOffset": [
+        0.0,
+        -0.18,
+        -0.88
+      ],
+      "cageFloatOffset": 1723332,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 1723404,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Aero_Side_Intake_Throat",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 165,
+      "mirroredCageQuads": 330,
+      "subdLv1Quads": 1320,
+      "centroid": [
+        0.0,
+        0.4951,
+        -0.6304
+      ],
+      "explodeOffset": [
+        0.48,
+        -0.14,
+        0.0
+      ],
+      "cageFloatOffset": 1723692,
+      "cageFloatCount": 4272,
+      "subdFloatOffset": 1727964,
+      "subdFloatCount": 16464
+    },
+    {
+      "name": "Aero_Side_Intake_Blade",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 165,
+      "mirroredCageQuads": 330,
+      "subdLv1Quads": 1320,
+      "centroid": [
+        0.0,
+        0.4956,
+        -0.6925
+      ],
+      "explodeOffset": [
+        0.48,
+        -0.14,
+        0.0
+      ],
+      "cageFloatOffset": 1744428,
+      "cageFloatCount": 4272,
+      "subdFloatOffset": 1748700,
+      "subdFloatCount": 16464
+    },
+    {
+      "name": "Aero_Rear_Wing_Decal",
+      "collection": "03_Aero_Kit",
+      "subCollection": "",
+      "material": "Mat_Decal_Wing",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 115,
+      "mirroredCageQuads": 115,
+      "subdLv1Quads": 460,
+      "centroid": [
+        -0.0,
+        1.1368,
+        -2.1727
+      ],
+      "explodeOffset": [
+        0.0,
+        0.76,
+        -0.58
+      ],
+      "cageFloatOffset": 1765164,
+      "cageFloatCount": 1548,
+      "subdFloatOffset": 1766712,
+      "subdFloatCount": 5856
+    },
+    {
+      "name": "Lights_Front_DRL_CyberHook",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Front_White",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 216,
+      "mirroredCageQuads": 432,
+      "subdLv1Quads": 1728,
+      "centroid": [
+        0.0,
+        0.3143,
+        2.1663
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1772568,
+      "cageFloatCount": 5280,
+      "subdFloatOffset": 1777848,
+      "subdFloatCount": 20928
+    },
+    {
+      "name": "Lights_Front_Matrix_Projectors",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Front_White",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 18,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        0.0,
+        0.2993,
+        2.1244
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1798776,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 1799208,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Lights_Front_Projector_Shrouds",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 72,
+      "mirroredCageQuads": 144,
+      "subdLv1Quads": 576,
+      "centroid": [
+        0.0,
+        0.2993,
+        2.1377
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1800936,
+      "cageFloatCount": 1728,
+      "subdFloatOffset": 1802664,
+      "subdFloatCount": 6912
+    },
+    {
+      "name": "Lights_Front_Optical_Housing",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_Aero_Carbon_Fiber",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 117,
+      "mirroredCageQuads": 556,
+      "subdLv1Quads": 2224,
+      "centroid": [
+        0.0,
+        0.3056,
+        2.1069
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1809576,
+      "cageFloatCount": 6672,
+      "subdFloatOffset": 1816248,
+      "subdFloatCount": 26688
+    },
+    {
+      "name": "Lights_Front_Lens_Cover",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_Headlight_ClearLens",
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 91,
+      "mirroredCageQuads": 444,
+      "subdLv1Quads": 1776,
+      "centroid": [
+        0.0,
+        0.2987,
+        2.1955
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1842936,
+      "cageFloatCount": 5328,
+      "subdFloatOffset": 1848264,
+      "subdFloatCount": 21312
+    },
+    {
+      "name": "Lights_Front_Seal_Bezel",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 264,
+      "mirroredCageQuads": 528,
+      "subdLv1Quads": 2112,
+      "centroid": [
+        0.0,
+        0.2932,
+        2.1932
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1869576,
+      "cageFloatCount": 6336,
+      "subdFloatOffset": 1875912,
+      "subdFloatCount": 25344
+    },
+    {
+      "name": "Lights_Front_GT3_Amber_Accents",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Front_Amber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.162,
+        2.08
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1901256,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 1901400,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Lights_Rear_Horizon_Lightbar",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Rear_Crimson",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 184,
+      "mirroredCageQuads": 368,
+      "subdLv1Quads": 1472,
+      "centroid": [
+        0.0,
+        0.6845,
+        -2.2513
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        -0.88
+      ],
+      "cageFloatOffset": 1901976,
+      "cageFloatCount": 4464,
+      "subdFloatOffset": 1906440,
+      "subdFloatCount": 17760
+    },
+    {
+      "name": "Lights_Rear_Aero_Claw_Blades",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Rear_Crimson",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 18,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        0.0,
+        0.6135,
+        -2.2292
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        -0.88
+      ],
+      "cageFloatOffset": 1924200,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 1924632,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Lights_Rear_FIA_RainLight",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Rear_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 48,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.0,
+        0.214,
+        -2.332
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        -0.88
+      ],
+      "cageFloatOffset": 1926360,
+      "cageFloatCount": 576,
+      "subdFloatOffset": 1926936,
+      "subdFloatCount": 2304
+    },
+    {
+      "name": "Lights_Mirror_Turn_LEDs",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Front_Amber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.839,
+        0.304
+      ],
+      "explodeOffset": [
+        0.45,
+        0.32,
+        0.05
+      ],
+      "cageFloatOffset": 1929240,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 1929384,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Lights_Front_SideMarkers_Amber",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Front_Amber",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.285,
+        1.875
+      ],
+      "explodeOffset": [
+        0.0,
+        0.14,
+        0.88
+      ],
+      "cageFloatOffset": 1929960,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 1930104,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Lights_Rear_SideMarkers_Red",
+      "collection": "04_Lights_LED",
+      "subCollection": "",
+      "material": "Mat_LED_Rear_Crimson",
+      "modifiers": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 12,
+      "subdLv1Quads": 48,
+      "centroid": [
+        0.0,
+        0.425,
+        -1.835
+      ],
+      "explodeOffset": [
+        0.0,
+        0.16,
+        -0.88
+      ],
+      "cageFloatOffset": 1930680,
+      "cageFloatCount": 144,
+      "subdFloatOffset": 1930824,
+      "subdFloatCount": 576
+    },
+    {
+      "name": "Tire_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Tire_Rubber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1176,
+      "mirroredCageQuads": 1176,
+      "subdLv1Quads": 4704,
+      "centroid": [
+        -0.8547,
+        0.3398,
+        1.44
+      ],
+      "explodeOffset": [
+        -1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 1931400,
+      "cageFloatCount": 14448,
+      "subdFloatOffset": 1945848,
+      "subdFloatCount": 57120
+    },
+    {
+      "name": "Rim_Barrel_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 616,
+      "mirroredCageQuads": 616,
+      "subdLv1Quads": 2464,
+      "centroid": [
+        -0.877,
+        0.3391,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2002968,
+      "cageFloatCount": 7728,
+      "subdFloatOffset": 2010696,
+      "subdFloatCount": 30240
+    },
+    {
+      "name": "Rim_CenterHub_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 200,
+      "mirroredCageQuads": 200,
+      "subdLv1Quads": 800,
+      "centroid": [
+        -0.8926,
+        0.3386,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2040936,
+      "cageFloatCount": 2640,
+      "subdFloatOffset": 2043576,
+      "subdFloatCount": 10080
+    },
+    {
+      "name": "Rim_MultiSpokes_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1280,
+      "mirroredCageQuads": 1280,
+      "subdLv1Quads": 5120,
+      "centroid": [
+        -0.9448,
+        0.337,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2053656,
+      "cageFloatCount": 16320,
+      "subdFloatOffset": 2069976,
+      "subdFloatCount": 63360
+    },
+    {
+      "name": "CenterLock_Nut_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 48,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        -0.9239,
+        0.3376,
+        1.44
+      ],
+      "explodeOffset": [
+        -1.28,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2133336,
+      "cageFloatCount": 648,
+      "subdFloatOffset": 2133984,
+      "subdFloatCount": 2448
+    },
+    {
+      "name": "Brake_Rotor_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Brake_CarbonCeramic",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 336,
+      "mirroredCageQuads": 336,
+      "subdLv1Quads": 1344,
+      "centroid": [
+        -0.8594,
+        0.3396,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2136432,
+      "cageFloatCount": 4320,
+      "subdFloatOffset": 2140752,
+      "subdFloatCount": 16704
+    },
+    {
+      "name": "Brake_Caliper_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 108,
+      "mirroredCageQuads": 108,
+      "subdLv1Quads": 432,
+      "centroid": [
+        -0.8553,
+        0.3835,
+        1.2612
+      ],
+      "explodeOffset": [
+        -0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2157456,
+      "cageFloatCount": 1368,
+      "subdFloatOffset": 2158824,
+      "subdFloatCount": 5328
+    },
+    {
+      "name": "Brake_Caliper_Hardware_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 36,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        -0.8914,
+        0.3845,
+        1.2526
+      ],
+      "explodeOffset": [
+        -0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2164152,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 2164584,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Brake_Rotor_Bobbins_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 60,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        -0.8689,
+        0.3393,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2166312,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 2167032,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Brake_Rotor_Slots_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 72,
+      "mirroredCageQuads": 72,
+      "subdLv1Quads": 288,
+      "centroid": [
+        -0.8644,
+        0.3395,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2169912,
+      "cageFloatCount": 864,
+      "subdFloatOffset": 2170776,
+      "subdFloatCount": 3456
+    },
+    {
+      "name": "Rim_ValveStem_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        -0.9641,
+        0.5555,
+        1.44
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2174232,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 2174304,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Tire_Sidewall_Stencil_FL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FL",
+      "material": "Mat_Decal_TireSidewall",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 42,
+      "mirroredCageQuads": 42,
+      "subdLv1Quads": 168,
+      "centroid": [
+        -1.0021,
+        0.3352,
+        1.44
+      ],
+      "explodeOffset": [
+        -1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2174592,
+      "cageFloatCount": 768,
+      "subdFloatOffset": 2175360,
+      "subdFloatCount": 2544
+    },
+    {
+      "name": "Tire_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Tire_Rubber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1176,
+      "mirroredCageQuads": 1176,
+      "subdLv1Quads": 4704,
+      "centroid": [
+        0.8547,
+        0.3402,
+        1.44
+      ],
+      "explodeOffset": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2177904,
+      "cageFloatCount": 14448,
+      "subdFloatOffset": 2192352,
+      "subdFloatCount": 57120
+    },
+    {
+      "name": "Rim_Barrel_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 616,
+      "mirroredCageQuads": 616,
+      "subdLv1Quads": 2464,
+      "centroid": [
+        0.877,
+        0.3409,
+        1.44
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2249472,
+      "cageFloatCount": 7728,
+      "subdFloatOffset": 2257200,
+      "subdFloatCount": 30240
+    },
+    {
+      "name": "Rim_CenterHub_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 200,
+      "mirroredCageQuads": 200,
+      "subdLv1Quads": 800,
+      "centroid": [
+        0.8926,
+        0.3414,
+        1.44
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2287440,
+      "cageFloatCount": 2640,
+      "subdFloatOffset": 2290080,
+      "subdFloatCount": 10080
+    },
+    {
+      "name": "Rim_MultiSpokes_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1280,
+      "mirroredCageQuads": 1280,
+      "subdLv1Quads": 5120,
+      "centroid": [
+        0.9448,
+        0.343,
+        1.44
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2300160,
+      "cageFloatCount": 16320,
+      "subdFloatOffset": 2316480,
+      "subdFloatCount": 63360
+    },
+    {
+      "name": "CenterLock_Nut_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_CenterLock_Blue",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 48,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.9239,
+        0.3424,
+        1.44
+      ],
+      "explodeOffset": [
+        1.28,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2379840,
+      "cageFloatCount": 648,
+      "subdFloatOffset": 2380488,
+      "subdFloatCount": 2448
+    },
+    {
+      "name": "Brake_Rotor_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Brake_CarbonCeramic",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 336,
+      "mirroredCageQuads": 336,
+      "subdLv1Quads": 1344,
+      "centroid": [
+        0.8594,
+        0.3404,
+        1.44
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2382936,
+      "cageFloatCount": 4320,
+      "subdFloatOffset": 2387256,
+      "subdFloatCount": 16704
+    },
+    {
+      "name": "Brake_Caliper_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 108,
+      "mirroredCageQuads": 108,
+      "subdLv1Quads": 432,
+      "centroid": [
+        0.8526,
+        0.3839,
+        1.2612
+      ],
+      "explodeOffset": [
+        0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2403960,
+      "cageFloatCount": 1368,
+      "subdFloatOffset": 2405328,
+      "subdFloatCount": 5328
+    },
+    {
+      "name": "Brake_Caliper_Hardware_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 36,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        0.8885,
+        0.3871,
+        1.2526
+      ],
+      "explodeOffset": [
+        0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2410656,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 2411088,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Brake_Rotor_Bobbins_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 60,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        0.8689,
+        0.3407,
+        1.44
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2412816,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 2413536,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Brake_Rotor_Slots_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 72,
+      "mirroredCageQuads": 72,
+      "subdLv1Quads": 288,
+      "centroid": [
+        0.8644,
+        0.3405,
+        1.44
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2416416,
+      "cageFloatCount": 864,
+      "subdFloatOffset": 2417280,
+      "subdFloatCount": 3456
+    },
+    {
+      "name": "Rim_ValveStem_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.9503,
+        0.5623,
+        1.44
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2420736,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 2420808,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Tire_Sidewall_Stencil_FR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_FR",
+      "material": "Mat_Decal_TireSidewall",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 42,
+      "mirroredCageQuads": 42,
+      "subdLv1Quads": 168,
+      "centroid": [
+        1.0021,
+        0.3448,
+        1.44
+      ],
+      "explodeOffset": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2421096,
+      "cageFloatCount": 768,
+      "subdFloatOffset": 2421864,
+      "subdFloatCount": 2544
+    },
+    {
+      "name": "Tire_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Tire_Rubber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1176,
+      "mirroredCageQuads": 1176,
+      "subdLv1Quads": 4704,
+      "centroid": [
+        -0.8655,
+        0.3577,
+        -1.3
+      ],
+      "explodeOffset": [
+        -1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2424408,
+      "cageFloatCount": 14448,
+      "subdFloatOffset": 2438856,
+      "subdFloatCount": 57120
+    },
+    {
+      "name": "Rim_Barrel_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 616,
+      "mirroredCageQuads": 616,
+      "subdLv1Quads": 2464,
+      "centroid": [
+        -0.8911,
+        0.3568,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2495976,
+      "cageFloatCount": 7728,
+      "subdFloatOffset": 2503704,
+      "subdFloatCount": 30240
+    },
+    {
+      "name": "Rim_CenterHub_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 200,
+      "mirroredCageQuads": 200,
+      "subdLv1Quads": 800,
+      "centroid": [
+        -0.9092,
+        0.3562,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2533944,
+      "cageFloatCount": 2640,
+      "subdFloatOffset": 2536584,
+      "subdFloatCount": 10080
+    },
+    {
+      "name": "Rim_MultiSpokes_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1280,
+      "mirroredCageQuads": 1280,
+      "subdLv1Quads": 5120,
+      "centroid": [
+        -0.9666,
+        0.3542,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2546664,
+      "cageFloatCount": 16320,
+      "subdFloatOffset": 2562984,
+      "subdFloatCount": 63360
+    },
+    {
+      "name": "CenterLock_Nut_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 48,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        -0.9405,
+        0.3551,
+        -1.3
+      ],
+      "explodeOffset": [
+        -1.28,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2626344,
+      "cageFloatCount": 648,
+      "subdFloatOffset": 2626992,
+      "subdFloatCount": 2448
+    },
+    {
+      "name": "Brake_Rotor_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Brake_CarbonCeramic",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 336,
+      "mirroredCageQuads": 336,
+      "subdLv1Quads": 1344,
+      "centroid": [
+        -0.8761,
+        0.3574,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2629440,
+      "cageFloatCount": 4320,
+      "subdFloatOffset": 2633760,
+      "subdFloatCount": 16704
+    },
+    {
+      "name": "Brake_Caliper_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 108,
+      "mirroredCageQuads": 108,
+      "subdLv1Quads": 432,
+      "centroid": [
+        -0.8722,
+        0.4044,
+        -1.1083
+      ],
+      "explodeOffset": [
+        -0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2650464,
+      "cageFloatCount": 1368,
+      "subdFloatOffset": 2651832,
+      "subdFloatCount": 5328
+    },
+    {
+      "name": "Brake_Caliper_Hardware_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 36,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        -0.9083,
+        0.4054,
+        -1.0994
+      ],
+      "explodeOffset": [
+        -0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2657160,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 2657592,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Brake_Rotor_Bobbins_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 60,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        -0.8856,
+        0.357,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2659320,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 2660040,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Brake_Rotor_Slots_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 72,
+      "mirroredCageQuads": 72,
+      "subdLv1Quads": 288,
+      "centroid": [
+        -0.8811,
+        0.3572,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2662920,
+      "cageFloatCount": 864,
+      "subdFloatOffset": 2663784,
+      "subdFloatCount": 3456
+    },
+    {
+      "name": "Rim_ValveStem_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        -0.9911,
+        0.5865,
+        -1.3
+      ],
+      "explodeOffset": [
+        -0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2667240,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 2667312,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Tire_Sidewall_Stencil_RL",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RL",
+      "material": "Mat_Decal_TireSidewall",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 42,
+      "mirroredCageQuads": 42,
+      "subdLv1Quads": 168,
+      "centroid": [
+        -1.0295,
+        0.352,
+        -1.3
+      ],
+      "explodeOffset": [
+        -1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2667600,
+      "cageFloatCount": 768,
+      "subdFloatOffset": 2668368,
+      "subdFloatCount": 2544
+    },
+    {
+      "name": "Tire_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Tire_Rubber",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1176,
+      "mirroredCageQuads": 1176,
+      "subdLv1Quads": 4704,
+      "centroid": [
+        0.8655,
+        0.3583,
+        -1.3
+      ],
+      "explodeOffset": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2670912,
+      "cageFloatCount": 14448,
+      "subdFloatOffset": 2685360,
+      "subdFloatCount": 57120
+    },
+    {
+      "name": "Rim_Barrel_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 616,
+      "mirroredCageQuads": 616,
+      "subdLv1Quads": 2464,
+      "centroid": [
+        0.8911,
+        0.3592,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2742480,
+      "cageFloatCount": 7728,
+      "subdFloatOffset": 2750208,
+      "subdFloatCount": 30240
+    },
+    {
+      "name": "Rim_CenterHub_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 200,
+      "mirroredCageQuads": 200,
+      "subdLv1Quads": 800,
+      "centroid": [
+        0.9092,
+        0.3598,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2780448,
+      "cageFloatCount": 2640,
+      "subdFloatOffset": 2783088,
+      "subdFloatCount": 10080
+    },
+    {
+      "name": "Rim_MultiSpokes_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Rim_Forged_Alloy",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 1280,
+      "mirroredCageQuads": 1280,
+      "subdLv1Quads": 5120,
+      "centroid": [
+        0.9666,
+        0.3618,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2793168,
+      "cageFloatCount": 16320,
+      "subdFloatOffset": 2809488,
+      "subdFloatCount": 63360
+    },
+    {
+      "name": "CenterLock_Nut_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_CenterLock_Blue",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 48,
+      "mirroredCageQuads": 48,
+      "subdLv1Quads": 192,
+      "centroid": [
+        0.9405,
+        0.3609,
+        -1.3
+      ],
+      "explodeOffset": [
+        1.28,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2872848,
+      "cageFloatCount": 648,
+      "subdFloatOffset": 2873496,
+      "subdFloatCount": 2448
+    },
+    {
+      "name": "Brake_Rotor_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Brake_CarbonCeramic",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 336,
+      "mirroredCageQuads": 336,
+      "subdLv1Quads": 1344,
+      "centroid": [
+        0.8761,
+        0.3586,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2875944,
+      "cageFloatCount": 4320,
+      "subdFloatOffset": 2880264,
+      "subdFloatCount": 16704
+    },
+    {
+      "name": "Brake_Caliper_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Caliper_Crimson",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 108,
+      "mirroredCageQuads": 108,
+      "subdLv1Quads": 432,
+      "centroid": [
+        0.869,
+        0.4053,
+        -1.1083
+      ],
+      "explodeOffset": [
+        0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2896968,
+      "cageFloatCount": 1368,
+      "subdFloatOffset": 2898336,
+      "subdFloatCount": 5328
+    },
+    {
+      "name": "Brake_Caliper_Hardware_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 36,
+      "mirroredCageQuads": 36,
+      "subdLv1Quads": 144,
+      "centroid": [
+        0.9049,
+        0.4088,
+        -1.0994
+      ],
+      "explodeOffset": [
+        0.42,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2903664,
+      "cageFloatCount": 432,
+      "subdFloatOffset": 2904096,
+      "subdFloatCount": 1728
+    },
+    {
+      "name": "Brake_Rotor_Bobbins_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 60,
+      "mirroredCageQuads": 60,
+      "subdLv1Quads": 240,
+      "centroid": [
+        0.8856,
+        0.359,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2905824,
+      "cageFloatCount": 720,
+      "subdFloatOffset": 2906544,
+      "subdFloatCount": 2880
+    },
+    {
+      "name": "Brake_Rotor_Slots_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Trim_Satin_Black",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 72,
+      "mirroredCageQuads": 72,
+      "subdLv1Quads": 288,
+      "centroid": [
+        0.8811,
+        0.3588,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.56,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2909424,
+      "cageFloatCount": 864,
+      "subdFloatOffset": 2910288,
+      "subdFloatCount": 3456
+    },
+    {
+      "name": "Rim_ValveStem_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Hardware_CNC_Silver",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 6,
+      "mirroredCageQuads": 6,
+      "subdLv1Quads": 24,
+      "centroid": [
+        0.9748,
+        0.5952,
+        -1.3
+      ],
+      "explodeOffset": [
+        0.88,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2913744,
+      "cageFloatCount": 72,
+      "subdFloatOffset": 2913816,
+      "subdFloatCount": 288
+    },
+    {
+      "name": "Tire_Sidewall_Stencil_RR",
+      "collection": "05_Wheels_Tires",
+      "subCollection": "Wheel_RR",
+      "material": "Mat_Decal_TireSidewall",
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "baseRawQuads": 42,
+      "mirroredCageQuads": 42,
+      "subdLv1Quads": 168,
+      "centroid": [
+        1.0295,
+        0.364,
+        -1.3
+      ],
+      "explodeOffset": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "cageFloatOffset": 2914104,
+      "cageFloatCount": 768,
+      "subdFloatOffset": 2914872,
+      "subdFloatCount": 2544
+    }
+  ]
+}

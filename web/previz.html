@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether GT-V8 · 导演剪辑版 v2 实时预演（4/4 拍无重复转场 · 原曲同步）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./previz.css?v=340" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Main 2.39:1 Anamorphic Cinema Stage -->
+  <div id="stage-shell">
+    <div id="cinema-frame">
+      <canvas id="webgl"></canvas>
+      <!-- Subtle Cinema Vignette & Impact/Iris Flash Layer -->
+      <div id="vignette"></div>
+      <div id="flash-overlay"></div>
+      <div id="fade-overlay"></div>
+
+      <!-- Optional Split-Screen Divider Lines (shown automatically during Bar 08 & Bar 17) -->
+      <div id="split-triptych-lines" class="hidden">
+        <div class="v-line" style="left:33.333%"></div>
+        <div class="v-line" style="left:66.666%"></div>
+      </div>
+      <div id="split-dual-line" class="hidden"></div>
+
+      <!-- Floating Live Shot & Beat HUD inside Frame (hideable in Clean Cinema Mode) -->
+      <div id="shot-hud">
+        <div class="hud-left">
+          <span class="act-badge" id="hud-act">ACT I · 暗黑影棚</span>
+          <span class="bar-badge" id="hud-bar">BAR 00 / 20</span>
+          <div class="beat-dots" id="beat-dots">
+            <span class="b-dot active">1</span>
+            <span class="b-dot">2</span>
+            <span class="b-dot">3</span>
+            <span class="b-dot">4</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="shot-title" id="hud-title">暗场顶灯扫光唤醒 · Cyber-Hook 点亮</div>
+          <div class="shot-trans" id="hud-trans">转场手法：黑场淡入 + 顶置柔光扫光</div>
+        </div>
+        <div class="hud-right">
+          <span class="mood-pill" id="hud-mood">冷银暗调影棚</span>
+        </div>
+      </div>
+
+      <!-- Center Big Play CTA before first playback -->
+      <button id="big-play-overlay" title="点击开始同步原曲播放 45 秒导演预演">
+        <span class="play-icon">▶</span>
+        <span class="play-text">播放 45s 导演剪辑预演 v2（含原曲 25s–70s 精准 4/4 卡点）</span>
+        <span class="play-sub">WebGL 实时分镜预演 · 确认运镜与转场后再以 100% Blender Cycles 光追精渲</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <div class="loader-title">正在加载 Aether GT-V8 三维实车与原曲节拍引擎</div>
+      <div class="loader-sub" id="loader-status">加载 GLB 细分模型 + 100% 纯四边面拓扑 + 25s–70s 原声 MP3...</div>
+    </div>
+  </div>
+
+  <!-- Top Compact Navigation & Modes -->
+  <header id="top-nav">
+    <div class="nav-brand">
+      <span class="pill-red">DIRECTOR'S CUT V2</span>
+      <div>
+        <h1>Aether GT-V8 · 45s 零重复转场预演台</h1>
+        <p>111.36 BPM · 4/4 拍每小节 2.155s · 4 重影棚光影世界 · 12 种差异化转场手法</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="ver-switcher" title="一键切换已保存的 v2 极简影棚版 与 新版 v3 三维实景建模版">
+        <a href="./previz.html?v=142" class="ver-tab active">v2 影棚版（已保存）</a>
+        <a href="./previz_v3.html?v=340" class="ver-tab">v3 实景建模版</a>
+      </div>
+      <a href="./index.html?v=142" class="nav-link">3D 检视台</a>
+      <button id="btn-clean-mode" class="nav-btn">纯净全屏 (H)</button>
+    </div>
+  </header>
+
+  <!-- Bottom Interactive 21-Bar Beat Timeline & Playback Console -->
+  <footer id="timeline-dock">
+    <div class="transport-row">
+      <div class="transport-left">
+        <button id="btn-play" class="ctrl-btn primary">▶ 播放 (Space)</button>
+        <button id="btn-restart" class="ctrl-btn">⏮ 重头播放</button>
+        <button id="btn-prev-bar" class="ctrl-btn">◀ 上一小节</button>
+        <button id="btn-next-bar" class="ctrl-btn">下一小节 ▶</button>
+        <span class="time-readout" id="time-readout">00.00s / 45.00s</span>
+      </div>
+      <div class="transport-right">
+        <label class="vol-wrap">
+          <span>原曲音量</span>
+          <input type="range" id="slider-vol" min="0" max="100" value="85" />
+        </label>
+        <label class="chk-inline">
+          <input type="checkbox" id="chk-loop" />
+          <span>循环播放</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Continuous Progress Scrubber -->
+    <div class="scrub-wrap" id="scrub-wrap">
+      <div class="scrub-track">
+        <div class="scrub-fill" id="scrub-fill"></div>
+        <div class="scrub-head" id="scrub-head"></div>
+      </div>
+    </div>
+
+    <!-- 21 Clickable 4/4 Bar Cards (Jump Instantly to Any Transition!) -->
+    <div class="bars-strip" id="bars-strip"></div>
+  </footer>
+
+  <audio id="bgm-audio" src="./audio/bgm_25_70_faded.mp3" preload="auto"></audio>
+  <script type="module" src="./previz.js?v=142"></script>
+</body>
+</html>

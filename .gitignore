@@ -1,0 +1,31 @@
+# Rendered final & intermediate videos (large binaries)
+*.mp4
+*.mkv
+*.mov
+*.avi
+
+# Blender auto-backup files
+*.blend1
+*.blend2
+
+# Raw / uncompressed large audio assets (keep web/audio/*.mp3 for previz player)
+*.wav
+*.opus
+web/audio/raw_v8/
+cycles_film/audio/
+video_edit/audio/
+
+# Temporary render frames, passes & intermediate QA stills
+video_edit/render_frames/
+cycles_film/preview_stills/
+cycles_film_v3/frames*/
+cycles_film_v3/tmp_passes*/
+cycles_film_v3/preview_stills*/
+cycles_film_v3/review_frames/
+cycles_film_v3/brand_check/
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

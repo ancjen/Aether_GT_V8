@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Aether GT-V8 Concept — 原创前中置 V8 未来感超跑设计展示文档</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: #0b0d11;
+    color: #e9edf3;
+    line-height: 1.52;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 15mm 12mm 15mm;
+    background: linear-gradient(180deg, #0c0e13 0%, #11141c 100%);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding-bottom: 3.2mm;
+    margin-bottom: 3.5mm;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #c91d2b, #9b111e);
+    color: #fff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 1.2mm 3.2mm;
+    border-radius: 2px;
+  }
+  .meta-tag {
+    font-size: 8.5pt;
+    color: #8c96a8;
+    letter-spacing: 0.6px;
+  }
+  h1 {
+    font-size: 20pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5mm;
+  }
+  .subtitle {
+    font-size: 9.8pt;
+    color: #aeb8c9;
+    margin-bottom: 4mm;
+  }
+  .render-card {
+    background: #07080b;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 3.5mm;
+  }
+  .render-card img {
+    width: 100%;
+    height: 80mm;
+    object-fit: cover;
+    display: block;
+  }
+  .render-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.2mm 3.8mm;
+    background: #131722;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 8.5pt;
+  }
+  .render-caption strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .render-caption span {
+    color: #8f9bb0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    margin-top: 1mm;
+  }
+  .kpi-box {
+    background: #141923;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-left: 3px solid #d4202f;
+    border-radius: 4px;
+    padding: 2.8mm 3.2mm;
+  }
+  .kpi-val {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6mm;
+  }
+  .kpi-lbl {
+    font-size: 7.8pt;
+    color: #939fb4;
+  }
+
+  /* Page 2 & 3 components */
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #ffffff;
+    border-left: 3.5px solid #d4202f;
+    padding-left: 2.8mm;
+    margin: 2mm 0 2.8mm 0;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3mm;
+  }
+  .feature-item {
+    background: #141924;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 4px;
+    padding: 2.8mm 3.5mm;
+  }
+  .feature-item h3 {
+    font-size: 9.6pt;
+    color: #f4f7fb;
+    margin-bottom: 1mm;
+  }
+  .feature-item p {
+    font-size: 8.2pt;
+    color: #a3aec2;
+    line-height: 1.46;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+    background: #131822;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  th {
+    background: #1b2230;
+    color: #ffffff;
+    text-align: left;
+    padding: 2.2mm 3mm;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  td {
+    padding: 2.1mm 3mm;
+    color: #c5cede;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    background: rgba(255,255,255,0.08);
+    color: #ff7a85;
+    padding: 0.3mm 1.4mm;
+    border-radius: 2px;
+    font-size: 7.9pt;
+  }
+  .swatch {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .info-banner {
+    background: #151b26;
+    border: 1px solid rgba(212, 32, 47, 0.45);
+    border-radius: 4px;
+    padding: 3mm 3.8mm;
+    font-size: 8.3pt;
+    color: #ccd5e5;
+  }
+  .info-banner strong {
+    color: #ffffff;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    padding-top: 2.2mm;
+    font-size: 7.8pt;
+    color: #778296;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div>
+    <div class="top-bar">
+      <span class="badge">GAZOO-INSPIRED GT3 CONCEPT · BLENDER 5.3</span>
+      <span class="meta-tag">100% PURE QUAD SUBDIVISION SURFACE · CYCLES OPTIX + AGX</span>
+    </div>
+    <h1>AETHER GT-V8 CONCEPT</h1>
+    <p class="subtitle">
+      致敬前中置双涡轮 V8 <strong>GR GT3</strong> 赛车黄金比例：超长低矮双散热风道机盖、座舱后移水滴形玻璃穹顶、宽体轮拱、天鹅颈双层尾翼与六鳍片地面效应扩散器。
+    </p>
+
+    <div class="render-card">
+      <img src="renders/hero_front3q.png" alt="Hero Front 3/4 Render">
+      <div class="render-caption">
+        <strong>前 3/4 主视角（Cam_Hero_Front3Q · 58mm）</strong>
+        <span>鲨鱼鼻前脸 / Cyber-Hook 冰白日行灯 / 碳纤维前唇风刀 / 侧出烧蓝钛合金双排气</span>
+      </div>
+    </div>
+
+    <div class="render-card">
+      <img src="renders/rear_3q.png" alt="Rear 3/4 Render">
+      <div class="render-caption">
+        <strong>后 3/4 视角（Cam_Rear_3Q · 58mm）</strong>
+        <span>贯穿式悬浮深红尾灯与三层风刃 / 天鹅颈双层碳纤维尾翼 / 六导流鳍片扩散器与 FIA 雨灯</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-val">4885 × 2090 mm</div>
+        <div class="kpi-lbl">车体长 × 宽（含镜宽 2160 mm）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">1132 mm / 2740 mm</div>
+        <div class="kpi-lbl">流线座舱顶高 / 前中置轴距</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">100.00% 纯四边面</div>
+        <div class="kpi-lbl">23,689 / 23,689 Quads 非破坏细分</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">6 大集合 / 80 部件</div>
+        <div class="kpi-lbl">全命名层级 + 17 种 PBR 材质</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Aether GT-V8 Futuristic Supercar Dossier</span>
+    <span>Page 1 / 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <div>
+    <div class="top-bar">
+      <span class="badge">AERODYNAMICS &amp; PROPORTIONS</span>
+      <span class="meta-tag">FRONT-MID HOT-V V8 ARCHITECTURE</span>
+    </div>
+
+    <div class="render-card">
+      <img src="renders/side_profile.png" alt="Side Profile Render">
+      <div class="render-caption">
+        <strong>正侧比例轮廓（Cam_Side_Profile · 66mm）</strong>
+        <span>0.90m 超长前轴至 A 柱距离（Dash-to-Axle）· 负倾角宽胎姿态 · 齐平车顶天鹅颈尾翼</span>
+      </div>
+    </div>
+
+    <div class="render-card">
+      <img src="renders/top_front3q.png" alt="Top Design 3/4 Render">
+      <div class="render-caption">
+        <strong>俯视 3/4 造型视角（Cam_Top_Design3Q · 56mm）</strong>
+        <span>可乐瓶收腰俯视轮廓 · V8 机盖双排热百叶通道 · 飞扶壁 C 柱镂空气道 · 轮拱顶部泄压鳃</span>
+      </div>
+    </div>
+
+    <h2>核心造型与工程特征</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>1. 连续径向轮拱细分曲面车身</h3>
+        <p>采用 76×20 连续四边面流线侧翼网格，围绕前后轮拱呈放射状同心布线并内折唇边，实现从前鼻翼、宽体轮拱、车门文丘里内凹风道到 2.09m 宽体后肩线的零折痕液态金属高光。</p>
+      </div>
+      <div class="feature-item">
+        <h3>2. 流线水滴座舱与飞扶壁气道</h3>
+        <p>环绕式深色夹层玻璃座舱向车尾收束为水滴形，两侧雕塑感飞扶壁从车顶平滑跨接至后翼子板肩部，在座舱与尾翼下方形成真实贯通式空气动力学导流隧道。</p>
+      </div>
+      <div class="feature-item">
+        <h3>3. 赛用空气动力学套件</h3>
+        <p>配备中央抬升文丘里喉口碳纤维前唇、双层前风刀、前轮拱 GT3 泄压百叶、带后鲨鱼鳍的碳纤维地面效应侧裙、天鹅颈双元素尾翼及六垂直鳍片后扩散器。</p>
+      </div>
+      <div class="feature-item">
+        <h3>4. 20 辐凹面锻造轮毂与前后 LED 灯组</h3>
+        <p>前 305/30 R20、后 340/30 R21 半热熔排水槽宽胎，搭配 10 双辐深凹香槟钛锻造轮毂、左红/右蓝中央锁止螺母与六活塞碳陶刹车；前后均配备高动态自发光 LED 灯带。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Aether GT-V8 Futuristic Supercar Dossier</span>
+    <span>Page 2 / 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+  <div>
+    <div class="top-bar">
+      <span class="badge">SCENE HIERARCHY &amp; PBR MATERIALS</span>
+      <span class="meta-tag">BLENDER 5.3 OUTLINER &amp; SHADER NODES</span>
+    </div>
+
+    <h2>Outliner 部件集合结构（按功能模块命名）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">集合名称</th>
+          <th style="width:14%">对象数量</th>
+          <th>包含核心命名部件</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>01_Bodywork</code></td>
+          <td>18 部件</td>
+          <td><code>Body_Hood_V8</code>、<code>Body_Aero_Side_Flank</code>、<code>Body_Front_Nose_Brow</code>、<code>Body_Rear_Deck_Spine</code>、<code>Body_Flying_Buttress</code>、平底盘、轮拱内衬与侧出钛合金双排气</td>
+        </tr>
+        <tr>
+          <td><code>02_Cabin</code></td>
+          <td>10 部件</td>
+          <td><code>Cabin_Glass_Canopy</code>（深色弧面座舱玻璃）、<code>Cabin_Roof_Panel</code>、双支臂碳纤维风翼后视镜、Alcantara 赛用桶椅、GT3 蝴蝶方向盘与立式雨刮</td>
+        </tr>
+        <tr>
+          <td><code>03_Aero_Kit</code></td>
+          <td>17 部件</td>
+          <td><code>Aero_Front_Splitter</code>、双前风刀、V8 机盖百叶窗、轮拱泄压百叶、碳纤维侧裙、中央背鳍、<code>Aero_Rear_Wing_*</code>（天鹅颈双层尾翼）与 <code>Aero_Rear_Diffuser_*</code>（六鳍片扩散器）</td>
+        </tr>
+        <tr>
+          <td><code>04_Lights_LED</code></td>
+          <td>7 部件</td>
+          <td><code>Lights_Front_DRL_CyberHook</code>、三联矩阵透镜大灯、耐力赛琥珀色角灯、<code>Lights_Rear_Horizon_Lightbar</code>（贯穿尾灯）、三层立体风刃尾灯与 FIA 扩散器雨灯</td>
+        </tr>
+        <tr>
+          <td><code>05_Wheels_Tires</code></td>
+          <td>4 子集合 / 28 部件</td>
+          <td><code>Wheel_FL</code> / <code>Wheel_FR</code> / <code>Wheel_RL</code> / <code>Wheel_RR</code>：每组含半热熔轮胎、轮辋、20 辐深凹轮毂、红/蓝中央锁止螺母、碳陶刹车盘与六活塞红色卡钳</td>
+        </tr>
+        <tr>
+          <td><code>06_Studio_Cameras_Lights</code></td>
+          <td>11 部件</td>
+          <td><code>Studio_Infinity_Cyclorama</code>（360° 无缝弧形影棚）、顶置主高光灯带 + 5 盏分区柔光箱，以及前 3/4、后 3/4、正侧面、俯视 3/4 四台长焦相机</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:4mm;">PBR 材质节点体系（Principled BSDF v2）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:31%">材质名称</th>
+          <th style="width:21%">材质类别</th>
+          <th>物理着色参数特征</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="swatch" style="background:#758296;"></span><code>Mat_CarPaint_Metallic</code></td>
+          <td>多层清漆金属车漆</td>
+          <td>液态钛银灰基底 + Voronoi 微金属颗粒色阶/粗糙度调制（Metallic 0.93）+ 顶层镜面汽车清漆（Coat Weight 1.0, IOR 1.55）</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#1c1f24;"></span><code>Mat_Aero_Carbon_Fiber</code></td>
+          <td>斜纹裸露碳纤维</td>
+          <td>45° 程序化斜纹编织凹凸微法线 + 各向异性高光（Anisotropic 0.40）+ 半哑光树脂保护层（Coat Roughness 0.12）</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#101b27;"></span><code>Mat_Cabin_Dark_Glass</code></td>
+          <td>深色汽车夹层玻璃</td>
+          <td>烟熏深蓝黑基底、Roughness 0.010、IOR 1.52、Transmission 0.32 + Thin Wall 薄壁透射与高反射外层镀膜</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#e8f6ff;"></span><code>Mat_LED_Front_White</code> / <code>Crimson</code></td>
+          <td>高动态自发光灯组</td>
+          <td>前 8500K 冰白日行灯（Strength 18）、GT3 琥珀示廓灯（Strength 14）与车尾深红贯穿 LED（Strength 22），配合 AgX 高反差色调映射</td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#9d927f;"></span><code>Mat_Rim_Forged_Alloy</code> &amp; 套件</td>
+          <td>锻造轮毂 / 橡胶 / 钛</td>
+          <td>拉丝香槟钛锻造铝合金、微噪点硫化半热熔黑橡胶（Roughness 0.72）、碳陶刹车盘、红色阳极卡钳与薄膜干涉烧蓝钛合金排气</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-banner" style="margin-top:4mm;">
+      <strong>本地工程路径与打开指南：</strong><br>
+      • Blender 5.3 场景文件：<code>F:\antigravity-workspace\gr-gt3-futuristic-supercar\futuristic_v8_gt_supercar.blend</code><br>
+      • 打开工程后默认激活 <code>Cam_Hero_Front3Q</code> 主机位（按 <code>Numpad 0</code> 进入相机视角，切换至 <strong>Rendered</strong> 视图即可实时预览 OptiX 光追影棚效果；在 Outliner 中选中其余相机按 <code>Ctrl + Numpad 0</code> 即可一键切换机位）。
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Aether GT-V8 Futuristic Supercar Dossier · Generated with Blender 5.3</span>
+    <span>Page 3 / 3</span>
+  </div>
+</div>
+
+</body>
+</html>

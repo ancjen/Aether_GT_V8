@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether GT-V8 Concept · Blender 细分曲面三维建模实时检视台</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="webgl"></canvas>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <div class="loader-title">正在载入 Aether GT-V8 三维细分模型</div>
+      <div class="loader-sub" id="loader-status">读取 GLB 曲面与 100% 纯四边面拓扑线框数据...</div>
+      <div class="progress-track"><div class="progress-fill" id="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Top Studio Header & Quick Camera Presets -->
+  <header id="top-bar">
+    <div class="brand-block">
+      <span class="brand-pill">BLENDER 5.3 SUBD</span>
+      <div>
+        <h1>AETHER GT-V8 · 三维建模与拓扑实时检视台</h1>
+        <p id="model-metrics">正在统计网格与四边面拓扑数据...</p>
+      </div>
+    </div>
+
+    <nav class="cam-bar" id="cam-presets">
+      <button class="cam-btn active" data-cam="hero">前 3/4 主视</button>
+      <button class="cam-btn" data-cam="rear">后 3/4 尾部</button>
+      <button class="cam-btn" data-cam="side">正侧轮廓</button>
+      <button class="cam-btn" data-cam="top">俯视 3/4</button>
+      <button class="cam-btn" data-cam="wheel">轮毂特写</button>
+      <button class="cam-btn" data-cam="hood">机盖座舱</button>
+      <button class="cam-btn" data-cam="cockpit">座舱内饰</button>
+    </nav>
+  </header>
+
+  <!-- Bottom-Left Dock: Cycles Render Compare + Director Previz + Selected Part Topology HUD -->
+  <div id="left-dock">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="./previz_v3.html?v=397" id="btn-open-previz-v3" style="background:linear-gradient(135deg,#0ea5e9,#1d4ed8);color:#fff;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.22);">▶ v3.96 FH6高速追拍+高精内饰预演</a>
+      <a href="./previz.html?v=142" id="btn-open-previz" style="background:linear-gradient(135deg,#e02435,#9f1220);color:#fff;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.22);">▶ v2 影棚预演（已保存）</a>
+      <button id="btn-open-renders" title="对比 Blender OptiX 光追影棚渲染图">
+        查看 Cycles 光追渲染原图 (4)
+      </button>
+    </div>
+
+    <div id="part-hud">
+      <div class="hud-header">
+        <span class="hud-tag">点击车身任意部件检视拓扑</span>
+        <button id="btn-clear-sel" class="hidden">取消选中</button>
+      </div>
+      <div id="part-details">
+        <div class="part-title" id="sel-name">整车总览 · Aether GT-V8 Concept</div>
+        <div class="part-meta-grid">
+          <div><span>所属集合</span><strong id="sel-col">全部 5 大车辆集合 (143 部件)</strong></div>
+          <div><span>基础控制四边面</span><strong id="sel-quads">42,882 Pure Quads (100%)</strong></div>
+          <div><span>Blender 修改器</span><strong id="sel-mods">MIRROR + SUBSURF (Lv 2/3)</strong></div>
+          <div><span>PBR 材质节点</span><strong id="sel-mat">24 种 Principled BSDF v2</strong></div>
+        </div>
+      </div>
+      <div class="hud-hint">左键拖拽旋转 · 滚轮缩放 · 右键平移 · 单击部件高亮四边面布线</div>
+    </div>
+  </div>
+
+  <!-- Right Modeling Inspector Sidebar -->
+  <aside id="inspector-panel">
+    <!-- 1. Shading & Quad Topology Modes -->
+    <section class="panel-sec">
+      <h2>建模着色与拓扑检视模式</h2>
+      <div class="mode-grid" id="mode-buttons">
+        <button class="mode-btn active" data-mode="pbr">影棚 PBR 材质</button>
+        <button class="mode-btn" data-mode="pbr_wire">材质 + 四边面线框</button>
+        <button class="mode-btn" data-mode="clay_wire">素模白模 + 布线</button>
+        <button class="mode-btn" data-mode="cage">SubD 基础控制笼</button>
+      </div>
+    </section>
+
+    <!-- 2. Engineering Exploded View & Lighting -->
+    <section class="panel-sec">
+      <h2>结构爆炸拆解与展台控制</h2>
+      <div class="slider-header">
+        <label for="slider-explode">部件爆炸拆解幅度</label>
+        <span id="val-explode">0%</span>
+      </div>
+      <input type="range" id="slider-explode" min="0" max="100" value="0" />
+
+      <div class="slider-header" style="margin-top:10px;">
+        <label for="slider-exposure">影棚曝光强度</label>
+        <span id="val-exposure">1.15</span>
+      </div>
+      <input type="range" id="slider-exposure" min="60" max="180" value="115" />
+
+      <div class="chk-group">
+        <label class="chk-item">
+          <input type="checkbox" id="chk-turntable" />
+          <span>360° 自动匀速旋转展台</span>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" id="chk-leds" checked />
+          <span>前后自发光 LED 车灯点亮</span>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" id="chk-floor" checked />
+          <span>暗色影棚反射地台与网格标尺</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 3. Outliner Component Collections Visibility / Solo -->
+    <section class="panel-sec">
+      <div class="sec-title-row">
+        <h2>Outliner 部件集合开关</h2>
+        <button id="btn-show-all" class="mini-action">全部显示</button>
+      </div>
+      <div id="collection-list" class="col-list">
+        <!-- Populated dynamically from model_metadata.json -->
+      </div>
+    </section>
+
+    <!-- 4. Live Metallic Clearcoat Car Paint Switcher -->
+    <section class="panel-sec">
+      <h2>多层清漆金属车漆实时换色</h2>
+      <div class="swatch-row" id="paint-swatches">
+        <button class="paint-swatch active" data-hex="#727f94" data-name="液态钛银灰" style="background:linear-gradient(135deg,#9aa8bd,#343c49);" title="液态钛银灰 (GR Concept)"></button>
+        <button class="paint-swatch" data-hex="#d8dde6" data-name="赛道珍珠白" style="background:linear-gradient(135deg,#ffffff,#9aa3b2);" title="赛道珍珠白"></button>
+        <button class="paint-swatch" data-hex="#9e111b" data-name="烈焰绯红" style="background:linear-gradient(135deg,#ff3242,#5e070e);" title="烈焰绯红"></button>
+        <button class="paint-swatch" data-hex="#0f3e8a" data-name="电光超跑蓝" style="background:linear-gradient(135deg,#2e7bff,#081e47);" title="电光超跑蓝"></button>
+        <button class="paint-swatch" data-hex="#15171c" data-name="暗夜黑曜石" style="background:linear-gradient(135deg,#3a3f4b,#090a0d);" title="暗夜黑曜石"></button>
+        <button class="paint-swatch" data-hex="#114b3a" data-name="英伦竞速绿" style="background:linear-gradient(135deg,#228b6d,#07261d);" title="英伦竞速绿"></button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Modal Lightbox for Comparing Blender Cycles OptiX Renders -->
+  <div id="renders-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Blender 5.3 Cycles OptiX 光追影棚渲染对照</h3>
+        <button id="btn-close-renders">✕</button>
+      </div>
+      <div class="renders-grid">
+        <figure><img src="./renders/hero_front3q.png?v=142" alt="Hero Front 3/4" /><figcaption>前 3/4 主视角 (Cam_Hero_Front3Q)</figcaption></figure>
+        <figure><img src="./renders/rear_3q.png?v=142" alt="Rear 3/4" /><figcaption>后 3/4 视角 (Cam_Rear_3Q)</figcaption></figure>
+        <figure><img src="./renders/side_profile.png?v=142" alt="Side Profile" /><figcaption>正侧比例轮廓 (Cam_Side_Profile)</figcaption></figure>
+        <figure><img src="./renders/top_front3q.png?v=142" alt="Top 3/4" /><figcaption>俯视 3/4 造型视角 (Cam_Top_Design3Q)</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=182"></script>
+</body>
+</html>

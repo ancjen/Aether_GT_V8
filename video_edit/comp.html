@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aether GT-V8 · Bilibili Viral Supercar Edit Composition (24.000s)</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../web/vendor/three/build/three.module.js",
+      "three/addons/": "../web/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #040508;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      color: #fff;
+    }
+    #webgl {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+
+    /* Radial cinematic vignette & subtle anamorphic edge grade */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 50%, rgba(2,4,9,0.72) 100%);
+      z-index: 5;
+    }
+
+    /* Exposure Impact Flash Overlay (triggered on beat drops & livery hits) */
+    #flash-layer {
+      position: absolute;
+      inset: 0;
+      background: #eef6ff;
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      z-index: 8;
+    }
+
+    /* 2.39:1 Anamorphic Widescreen Cinema Scope Bars (138px top & bottom on 1080p) */
+    .scope-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 132px;
+      background: #000000;
+      z-index: 20;
+      pointer-events: none;
+    }
+    #scope-top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    #scope-bot { bottom: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    /* Opening Hook Card (0.00 - 1.50s) */
+    #intro-card {
+      position: absolute;
+      inset: 0;
+      background: #020305;
+      z-index: 15;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .intro-quote {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: #f4f7fb;
+      text-shadow: 0 0 32px rgba(255,255,255,0.18);
+    }
+    .intro-quote em {
+      font-style: normal;
+      color: #e62435;
+      text-shadow: 0 0 28px rgba(230,36,53,0.65);
+    }
+    .intro-sub {
+      margin-top: 18px;
+      font-family: "Consolas", "Segoe UI", monospace;
+      font-size: 15px;
+      letter-spacing: 5px;
+      color: #7c899e;
+    }
+
+    /* Pre-Drop Kinetic Stamp (7.88 - 8.39s) */
+    #predrop-stamp {
+      position: absolute;
+      left: 50%;
+      top: 168px;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: none;
+      text-align: center;
+    }
+    #predrop-stamp .big {
+      font-family: "Consolas", "Microsoft YaHei", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 12px;
+      color: rgba(240,246,255,0.92);
+    }
+
+    /* Bilibili Viral Supercar Corner Callout Badge (e.g. 「AETHER GT-V8」) */
+    #bili-callout {
+      position: absolute;
+      left: 88px;
+      top: 178px;
+      z-index: 16;
+      display: none;
+      align-items: stretch;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    }
+    .callout-bar {
+      width: 6px;
+      background: #f5b81c;
+    }
+    .callout-body {
+      background: rgba(10, 13, 19, 0.84);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-left: none;
+      padding: 10px 20px 10px 16px;
+    }
+    .callout-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #ffffff;
+    }
+    .callout-title span {
+      color: #f5b81c;
+    }
+    .callout-spec {
+      margin-top: 3px;
+      font-family: "Consolas", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #9fb0c7;
+    }
+
+    /* Minimal Technical Telemetry HUD (Top-Right inside 2.39:1 frame) */
+    #tech-hud {
+      position: absolute;
+      right: 88px;
+      top: 176px;
+      z-index: 16;
+      display: none;
+      text-align: right;
+      font-family: "Consolas", "Microsoft YaHei", monospace;
+    }
+    #tech-hud .hud-main {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #38bdf8;
+      text-shadow: 0 0 16px rgba(56,189,248,0.45);
+    }
+    #tech-hud .hud-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      letter-spacing: 2px;
+      color: #94a3b8;
+    }
+
+    /* Subtle Editorial English Subtitle at Bottom of 2.39:1 Frame */
+    #cinema-sub {
+      position: absolute;
+      left: 50%;
+      bottom: 156px;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: none;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 3.5px;
+      color: rgba(226, 232, 240, 0.86);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+      white-space: nowrap;
+    }
+
+    /* Ending Lockup Card (22.40 - 24.00s) */
+    #end-card {
+      position: absolute;
+      inset: 0;
+      background: #020305;
+      z-index: 18;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .end-badge {
+      background: #d91e2e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .end-title {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: 14px;
+      color: #ffffff;
+    }
+    .end-line {
+      width: 120px;
+      height: 2px;
+      background: #d91e2e;
+      margin: 18px auto;
+    }
+    .end-meta {
+      font-family: "Consolas", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      letter-spacing: 4.5px;
+      color: #8fa0b8;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="webgl" width="1920" height="1080"></canvas>
+  <div id="vignette"></div>
+  <div id="flash-layer"></div>
+
+  <div id="scope-top" class="scope-bar"></div>
+  <div id="scope-bot" class="scope-bar"></div>
+
+  <div id="intro-card">
+    <div class="intro-quote">“每 个 人 心 里 ， 都 藏 着 一 台 <em>V8</em>”</div>
+    <div class="intro-sub">FRONT-MID 4.0L BITURBO · 100% PURE QUAD SUBD · BLENDER 5.3</div>
+  </div>
+
+  <div id="predrop-stamp">
+    <div class="big">4.0L TWIN-TURBO V8 // IGNITE</div>
+  </div>
+
+  <div id="bili-callout">
+    <div class="callout-bar"></div>
+    <div class="callout-body">
+      <div class="callout-title" id="co-title"><span>「</span>AETHER GT-V8<span>」</span></div>
+      <div class="callout-spec" id="co-spec">4.0T V8 前中置宽体超跑 · 2090MM WIDEBODY</div>
+    </div>
+  </div>
+
+  <div id="tech-hud">
+    <div class="hud-main" id="hud-l1">BLENDER 5.3 // SUBD</div>
+    <div class="hud-sub" id="hud-l2">39,016 PURE QUADS · 0 TRIANGLES</div>
+  </div>
+
+  <div id="cinema-sub">BUILT FROM 39,016 PURE QUADS — SCULPTED BY AERODYNAMICS</div>
+
+  <div id="end-card">
+    <div class="end-badge">GAZOO-INSPIRED ORIGINAL CONCEPT</div>
+    <div class="end-title">AETHER GT-V8</div>
+    <div class="end-line"></div>
+    <div class="end-meta">4.0L V8 BITURBO &nbsp;//&nbsp; 39,016 PURE QUADS &nbsp;//&nbsp; BLENDER 5.3</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+    const W = 1920, H = 1080;
+    const DUR = 24.000;
+
+    // =========================================================================
+    // 1. Math & Speed-Ramp Curve Utilities (Deterministic f(t))
+    // =========================================================================
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const clamp01 = (x) => clamp(x, 0, 1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (t) => { const u = clamp01(t); return u * u * (3 - 2 * u); };
+    const expoOut = (t) => { const u = clamp01(t); return u === 1 ? 1 : 1 - Math.pow(2, -10 * u); };
+    const expoIn = (t) => { const u = clamp01(t); return u === 0 ? 0 : Math.pow(2, 10 * (u - 1)); };
+    const expoInOut = (t) => {
+      const u = clamp01(t);
+      if (u === 0 || u === 1) return u;
+      return u < 0.5 ? Math.pow(2, 20 * u - 10) / 2 : (2 - Math.pow(2, -20 * u + 10)) / 2;
+    };
+
+    // Classic Bilibili Car-Edit Bezier Speed-Ramp: slow glide -> violent whip -> slow glide!
+    function speedRampS(u, slowSlope = 0.22) {
+      const x = clamp01(u);
+      if (x < 0.38) {
+        return slowSlope * x;
+      }
+      if (x > 0.72) {
+        return 1.0 - slowSlope * (1.0 - x);
+      }
+      const midU = (x - 0.38) / 0.34;
+      const y0 = slowSlope * 0.38;
+      const y1 = 1.0 - slowSlope * 0.28;
+      return lerp(y0, y1, expoInOut(midU));
+    }
+
+    function dampedShake(t, hitTimes, amp = 0.035, decay = 9.0) {
+      let sx = 0, sy = 0, sr = 0;
+      for (const ht of hitTimes) {
+        const dt = t - ht;
+        if (dt >= 0 && dt < 0.55) {
+          const e = Math.exp(-decay * dt) * amp;
+          sx += e * Math.sin(68 * dt + ht * 13);
+          sy += e * Math.cos(83 * dt + ht * 7);
+          sr += e * 0.55 * Math.sin(54 * dt + ht * 5);
+        }
+      }
+      return { sx, sy, sr };
+    }
+
+    const IMPACT_TIMES = [8.40, 10.32, 12.24, 13.20, 14.16, 15.12, 15.36, 15.60, 15.84, 16.80];
+
+    // =========================================================================
+    // 2. Three.js WebGL Pipeline + Local Clipping for Laser Topology Wave
+    // =========================================================================
+    const canvas = document.getElementById("webgl");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: true,
+    });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.localClippingEnabled = true;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x04060a);
+    scene.fog = new THREE.FogExp2(0x04060a, 0.088);
+
+    const camera = new THREE.PerspectiveCamera(36, W / H, 0.06, 140);
+
+    // Automotive Softbox Studio PMREM Environment
+    function createStudioEnv() {
+      const es = new THREE.Scene();
+      es.background = new THREE.Color(0x04060a);
+      const addBox = (w, h, pos, rot, colHex, mult) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(colHex).multiplyScalar(mult),
+            side: THREE.DoubleSide,
+          })
+        );
+        m.position.set(...pos);
+        m.rotation.set(...rot);
+        es.add(m);
+      };
+      addBox(2.2, 11.5, [0, 5.0, 0], [Math.PI / 2, 0, 0], 0xf5f9ff, 5.8);
+      addBox(5.8, 2.5, [-6.2, 2.6, 5.5], [0.25, 0.78, 0], 0xfff5ea, 4.0);
+      addBox(6.2, 2.2, [6.0, 2.8, -5.6], [-0.28, -2.35, 0], 0xc8e0ff, 4.8);
+      addBox(10.0, 1.0, [-7.2, 1.05, 0], [0, Math.PI / 2, 0], 0xdcebff, 2.4);
+      addBox(10.0, 1.0, [7.2, 1.05, 0], [0, -Math.PI / 2, 0], 0xdcebff, 2.2);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const tex = pmrem.fromScene(es, 0.028).texture;
+      pmrem.dispose();
+      return tex;
+    }
+    scene.environment = createStudioEnv();
+
+    // Dynamic Key, Cool Rim & Under-Glow Lights
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.2);
+    keyLight.position.set(-4.8, 5.4, 4.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1.0;
+    keyLight.shadow.camera.far = 18.0;
+    keyLight.shadow.camera.left = -3.4;
+    keyLight.shadow.camera.right = 3.4;
+    keyLight.shadow.camera.top = 3.4;
+    keyLight.shadow.camera.bottom = -3.4;
+    keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.85);
+    rimLight.position.set(5.2, 3.6, -5.4);
+    scene.add(rimLight);
+
+    const tailGlowLight = new THREE.PointLight(0xff1226, 2.2, 4.5, 1.8);
+    tailGlowLight.position.set(0, 0.55, -2.55);
+    scene.add(tailGlowLight);
+
+    const headGlowLight = new THREE.PointLight(0xdbeafe, 1.8, 4.8, 1.8);
+    headGlowLight.position.set(0, 0.36, 2.68);
+    scene.add(headGlowLight);
+
+    // =========================================================================
+    // 3. Wet Specular Asphalt Stage, Streaming Light Portals & Exhaust Flames
+    // =========================================================================
+    function makeAsphaltTextures() {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#161a22";
+      ctx.fillRect(0, 0, 256, 256);
+      // Deterministic micro-grain & subtle wet streaks
+      let seed = 1337;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      for (let i = 0; i < 4200; i++) {
+        const x = Math.floor(rnd() * 256);
+        const y = Math.floor(rnd() * 256);
+        const v = Math.floor(16 + rnd() * 28);
+        ctx.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+        ctx.fillRect(x, y, 2, 4);
+      }
+      // Subtle lateral track grid line + dashed highway edge line
+      ctx.fillStyle = "rgba(70, 92, 124, 0.32)";
+      ctx.fillRect(0, 0, 256, 2);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(22, 22);
+      return tex;
+    }
+
+    const roadTex = makeAsphaltTextures();
+    roadTex.repeat.set(48, 48);
+    const roadMat = new THREE.MeshStandardMaterial({
+      color: 0x07090e,
+      map: roadTex,
+      roughnessMap: roadTex,
+      roughness: 0.26,
+      metalness: 0.20,
+      envMapIntensity: 0.78,
+    });
+    const roadMesh = new THREE.Mesh(new THREE.PlaneGeometry(110, 140), roadMat);
+    roadMesh.rotation.x = -Math.PI / 2;
+    roadMesh.position.y = -0.002;
+    roadMesh.receiveShadow = true;
+    scene.add(roadMesh);
+
+    // Sleek Wind-Tunnel Overhead Ceiling Light Ribs + Flush Runway Floor Light Strips (Zero vertical poles!)
+    const portalGroup = new THREE.Group();
+    scene.add(portalGroup);
+    const PORTAL_SPACING = 6.0;
+    const PORTAL_COUNT = 9;
+    const portalMeshes = [];
+    const portalMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xdbeafe).multiplyScalar(1.8), fog: true });
+    const runwayStripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xe11d48).multiplyScalar(1.6), fog: true });
+
+    for (let i = 0; i < PORTAL_COUNT; i++) {
+      const g = new THREE.Group();
+      const topBar = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.028, 0.09), portalMat);
+      topBar.position.set(0, 2.75, 0);
+      g.add(topBar);
+
+      const leftRunway = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.006, 2.4), runwayStripMat);
+      leftRunway.position.set(-2.05, 0.003, 0);
+      g.add(leftRunway);
+
+      const rightRunway = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.006, 2.4), runwayStripMat);
+      rightRunway.position.set(2.05, 0.003, 0);
+      g.add(rightRunway);
+
+      portalGroup.add(g);
+      portalMeshes.push(g);
+    }
+
+    // Laser Topology Scan Ring at z = scanZ(t) during Act II (3.60 - 6.00s)
+    const laserPlaneGroup = new THREE.Group();
+    const laserRingMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0x38bdf8).multiplyScalar(3.5),
+      transparent: true,
+      opacity: 0.9,
+      side: THREE.DoubleSide,
+    });
+    const laserSheetMat = new THREE.MeshBasicMaterial({
+      color: 0x0ea5e9,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const laserSheet = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 1.45), laserSheetMat);
+    laserSheet.position.y = 0.65;
+    laserPlaneGroup.add(laserSheet);
+
+    const laserBarTop = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.018, 0.018), laserRingMat);
+    laserBarTop.position.y = 1.36;
+    laserPlaneGroup.add(laserBarTop);
+    const laserBarBot = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.016, 0.025), laserRingMat);
+    laserBarBot.position.y = 0.012;
+    laserPlaneGroup.add(laserBarBot);
+
+    const laserPointLight = new THREE.PointLight(0x38bdf8, 4.5, 2.6, 1.8);
+    laserPointLight.position.set(0, 0.72, 0);
+    laserPlaneGroup.add(laserPointLight);
+    laserPlaneGroup.visible = false;
+    scene.add(laserPlaneGroup);
+
+    // Twin V8 Exhaust Afterburner Flame Cones (Side-Exit & Rear Titanium Pipes!)
+    const flameGroup = new THREE.Group();
+    scene.add(flameGroup);
+    const flameCoreMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0x93c5fd).multiplyScalar(3.0),
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+    });
+    const flameOuterMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0xff551a).multiplyScalar(2.6),
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false,
+    });
+    const sideFlames = [];
+    // Side-exit pipes at X = +-0.975, Y = 0.142, Z = +0.94 & +0.85 (remember Blender -Y -> +Z!)
+    for (const sx of [-1, 1]) {
+      for (const sz of [0.94, 0.85]) {
+        const fg = new THREE.Group();
+        fg.position.set(sx * 0.975, 0.142, sz);
+        fg.rotation.z = sx < 0 ? Math.PI / 2 : -Math.PI / 2;
+        const outer = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.36, 14), flameOuterMat);
+        outer.position.y = 0.18;
+        const core = new THREE.Mesh(new THREE.ConeGeometry(0.020, 0.22, 12), flameCoreMat);
+        core.position.y = 0.11;
+        fg.add(outer, core);
+        flameGroup.add(fg);
+        sideFlames.push(fg);
+      }
+    }
+    // Rear central-upper titanium pipes at X = +-0.24, Y = 0.435, Z = -2.30
+    const rearFlames = [];
+    for (const sx of [-0.24, 0.24]) {
+      const fg = new THREE.Group();
+      fg.position.set(sx, 0.435, -2.30);
+      fg.rotation.x = -Math.PI / 2;
+      const outer = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.42, 14), flameOuterMat);
+      outer.position.y = 0.21;
+      const core = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.26, 12), flameCoreMat);
+      core.position.y = 0.13;
+      fg.add(outer, core);
+      flameGroup.add(fg);
+      rearFlames.push(fg);
+    }
+
+    // =========================================================================
+    // 4. Load Model, Pure-Quad Wireframes, Clipping Planes & Dynamic Handles
+    // =========================================================================
+    const clipPbrPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 100);   // keeps z >= scanZ
+    const clipWirePlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100); // keeps z <= scanZ
+
+    const wireScanMat = new THREE.LineBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.78,
+      clippingPlanes: [clipWirePlane],
+    });
+
+    function makeCarbonTex() {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext("2d");
+      for (let y = 0; y < 64; y += 8) {
+        for (let x = 0; x < 64; x += 8) {
+          const v = (((x + y) / 8) % 4) < 2 ? 205 : 85;
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(x, y, 7, 7);
+        }
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(42, 42);
+      return t;
+    }
+    const carbonTex = makeCarbonTex();
+
+    const paintMats = [];
+    const rotorMats = [];
+    let frontDrlMat = null;
+    let frontProjMat = null;
+    let frontAmberMat = null;
+    let rearRedMat = null;
+
+    const partList = [];        // { meta, meshNodes, wireLine }
+    const spinningWheels = [];  // { obj, origQuat, isLeft }
+
+    function upgradeMaterial(mat) {
+      if (!mat) return mat;
+      const n = mat.name || "";
+      if (n.includes("Mat_CarPaint_Metallic")) {
+        const m = new THREE.MeshPhysicalMaterial({
+          name: n,
+          color: new THREE.Color("#738196"),
+          metalness: 0.88,
+          roughness: 0.20,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.025,
+          envMapIntensity: 1.65,
+          clippingPlanes: [clipPbrPlane],
+        });
+        paintMats.push(m);
+        return m;
+      }
+      if (n.includes("Mat_Paint_Obsidian")) {
+        return new THREE.MeshPhysicalMaterial({
+          name: n,
+          color: new THREE.Color(0x0b0d12),
+          metalness: 0.82,
+          roughness: 0.20,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.035,
+          envMapIntensity: 1.45,
+          clippingPlanes: [clipPbrPlane],
+        });
+      }
+      if (n.includes("Mat_Aero_Carbon_Fiber")) {
+        return new THREE.MeshPhysicalMaterial({
+          name: n,
+          color: new THREE.Color(0x161920),
+          metalness: 0.25,
+          roughness: 0.30,
+          bumpMap: carbonTex,
+          bumpScale: 0.003,
+          clearcoat: 0.55,
+          clearcoatRoughness: 0.12,
+          envMapIntensity: 1.25,
+          clippingPlanes: [clipPbrPlane],
+        });
+      }
+      if (n.includes("Mat_Cabin_Dark_Glass")) {
+        return new THREE.MeshPhysicalMaterial({
+          name: n,
+          color: new THREE.Color(0x09101a),
+          metalness: 0.1,
+          roughness: 0.018,
+          transparent: true,
+          opacity: 0.88,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.01,
+          envMapIntensity: 1.9,
+          clippingPlanes: [clipPbrPlane],
+        });
+      }
+      mat.clippingPlanes = [clipPbrPlane];
+      if (n.includes("Mat_Rim_Forged_Alloy")) {
+        mat.color = new THREE.Color(0xa69984);
+        mat.metalness = 0.95;
+        mat.roughness = 0.19;
+        mat.envMapIntensity = 1.5;
+      } else if (n.includes("Mat_Tire_Rubber")) {
+        mat.color = new THREE.Color(0x121316);
+        mat.roughness = 0.75;
+      } else if (n.includes("Mat_Caliper_Crimson")) {
+        mat.color = new THREE.Color(0xd41524);
+        mat.metalness = 0.84;
+        mat.roughness = 0.20;
+      } else if (n.includes("Mat_Brake_CarbonCeramic")) {
+        mat.color = new THREE.Color(0x2a2928);
+        mat.emissive = new THREE.Color(0xff3805);
+        mat.emissiveIntensity = 0.0;
+        rotorMats.push(mat);
+      } else if (n.includes("Mat_LED_Front_White")) {
+        mat.color = new THREE.Color(0xffffff);
+        mat.emissive = new THREE.Color(0xdcf0ff);
+        mat.emissiveIntensity = 4.5;
+        frontDrlMat = mat;
+      } else if (n.includes("Mat_LED_Front_Amber")) {
+        mat.color = new THREE.Color(0xff9820);
+        mat.emissive = new THREE.Color(0xff7b00);
+        mat.emissiveIntensity = 3.8;
+        frontAmberMat = mat;
+      } else if (n.includes("Mat_LED_Rear_Crimson")) {
+        mat.color = new THREE.Color(0x450008);
+        mat.emissive = new THREE.Color(0xff0015);
+        mat.emissiveIntensity = 3.4;
+        rearRedMat = mat;
+      }
+      return mat;
+    }
+
+    const carGroup = new THREE.Group();
+    scene.add(carGroup);
+    const wireGroup = new THREE.Group();
+    carGroup.add(wireGroup);
+
+    window.__ready = (async () => {
+      const meta = await (await fetch("../web/models/model_metadata.json")).json();
+      const wireBuf = await (await fetch("../web/models/quad_wires.bin")).arrayBuffer();
+      const wireFloats = new Float32Array(wireBuf);
+
+      const recMap = new Map();
+      for (const p of meta.parts) {
+        let wireLine = null;
+        if (p.subdFloatCount > 0) {
+          const slice = wireFloats.subarray(p.subdFloatOffset, p.subdFloatOffset + p.subdFloatCount);
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(slice, 3));
+          wireLine = new THREE.LineSegments(geo, wireScanMat);
+          wireLine.visible = false;
+          wireGroup.add(wireLine);
+        }
+        const rec = { meta: p, meshNodes: [], wireLine };
+        recMap.set(p.name, rec);
+        partList.push(rec);
+      }
+
+      const gltf = await new Promise((res, rej) => {
+        new GLTFLoader().load("../web/models/aether_gt_v8.glb", res, undefined, rej);
+      });
+      carGroup.add(gltf.scene);
+      gltf.scene.updateMatrixWorld(true);
+
+      const matMap = new Map();
+      gltf.scene.traverse((node) => {
+        if (!node.isMesh) return;
+        node.castShadow = true;
+        node.receiveShadow = true;
+
+        // Give Front Projectors their own independent material clone so DRL & Projectors ignite sequentially!
+        const pCand = [node.name, node.parent ? node.parent.name : "", node.name.replace(/_Mesh$/, "")];
+        let matchedRec = null;
+        for (const c of pCand) {
+          if (recMap.has(c)) { matchedRec = recMap.get(c); break; }
+        }
+
+        if (matchedRec && matchedRec.meta.name === "Lights_Front_Matrix_Projectors") {
+          const pm = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: new THREE.Color(0xe0f2fe),
+            emissiveIntensity: 4.8,
+            clippingPlanes: [clipPbrPlane],
+          });
+          frontProjMat = pm;
+          node.material = pm;
+        } else {
+          const key = node.material ? node.material.uuid : "def";
+          if (!matMap.has(key)) matMap.set(key, upgradeMaterial(node.material));
+          node.material = matMap.get(key);
+        }
+
+        if (matchedRec) {
+          const targetObj = (node.parent && node.parent.name === matchedRec.meta.name && !node.parent.isScene)
+            ? node.parent : node;
+          if (!matchedRec.meshNodes.some((m) => m.obj === targetObj)) {
+            const pQuat = new THREE.Quaternion();
+            if (targetObj.parent) targetObj.parent.getWorldQuaternion(pQuat);
+            matchedRec.meshNodes.push({
+              obj: targetObj,
+              origPos: targetObj.position.clone(),
+              origQuat: targetObj.quaternion.clone(),
+              parentInvQuat: pQuat.invert(),
+            });
+
+            // Register spinning wheel components (everything in Wheel_* EXCEPT Brake_Caliper_*!)
+            const nm = matchedRec.meta.name;
+            const sc = matchedRec.meta.subCollection || "";
+            if (sc.startsWith("Wheel_") && !nm.startsWith("Brake_Caliper")) {
+              spinningWheels.push({
+                obj: targetObj,
+                origQuat: targetObj.quaternion.clone(),
+                isLeft: sc.includes("FL") || sc.includes("RL"),
+              });
+            }
+          }
+        }
+      });
+
+      window.__seek(0.0);
+      return true;
+    })();
+
+    // =========================================================================
+    // 5. Vehicle Speed Profile Integrate -> Exact Road Travel & Wheel Spin Angle
+    // =========================================================================
+    // Pre-integrate road travel distance S(t) at 240 Hz so wheel spin & road texture lock 1:1!
+    const SIM_HZ = 240;
+    const SIM_N = Math.ceil(DUR * SIM_HZ) + 2;
+    const roadDistTable = new Float64Array(SIM_N);
+
+    function speedMetersPerSec(t) {
+      if (t < 3.60) return 0.0;                  // Cold-start stationary studio dark
+      if (t < 7.68) return 26.0;                 // Act II Laser Topology Scan cruise (~94 km/h)
+      if (t < 8.40) return 0.0;                  // Pre-drop freeze vacuum!
+      if (t < 14.16) return 54.0;                // Main Drop 195 km/h high-speed sprint!
+      if (t < 15.12) return 7.5;                 // Bullet-time 3D explosion slow-motion!
+      if (t < 16.80) return 58.0;                // Reassembly slam & 4-livery sprint!
+      if (t < 18.80) {                           // Hard braking deceleration to 0 by 18.80s!
+        const u = clamp01((t - 16.80) / (18.80 - 16.80));
+        return 52.0 * Math.pow(1.0 - u, 1.45);
+      }
+      return 0.0;
+    }
+
+    for (let i = 1; i < SIM_N; i++) {
+      const ts = (i - 0.5) / SIM_HZ;
+      roadDistTable[i] = roadDistTable[i - 1] + speedMetersPerSec(ts) / SIM_HZ;
+    }
+    function getRoadDistance(t) {
+      const f = clamp(t * SIM_HZ, 0, SIM_N - 1.001);
+      const i0 = Math.floor(f);
+      return lerp(roadDistTable[i0], roadDistTable[i0 + 1], f - i0);
+    }
+
+    // =========================================================================
+    // 6. Shot Director: Camera Splines, Speed-Ramps, VFX & Overlays
+    // =========================================================================
+    const LIVERY_COLORS = [
+      new THREE.Color("#738196"), // 0: Liquid Titanium Gunmetal (Default GR Concept)
+      new THREE.Color("#e4e9f2"), // 1: GR Track Pearl White (15.12s)
+      new THREE.Color("#c91422"), // 2: Gazoo Flame Crimson (15.36s)
+      new THREE.Color("#1352b8"), // 3: Electric Hyper Blue (15.60s)
+    ];
+
+    function evalCamera(t) {
+      let eye = [0, 1, 5];
+      let look = [0, 0.45, 0];
+      let fov = 36;
+      let roll = 0;
+
+      if (t < 1.50) {
+        // Intro title card (covered by #intro-card)
+        eye = [-1.45, 0.24, 3.35];
+        look = [0.55, 0.30, 2.05];
+        fov = 34;
+      } else if (t < 3.60) {
+        // Shot 1: Cold-start Headlight Ignition low-angle push
+        const u = smoothstep((t - 1.50) / 2.10);
+        eye = [lerp(-1.38, -1.78, u), lerp(0.22, 0.30, u), lerp(3.25, 3.68, u)];
+        look = [lerp(0.42, 0.20, u), lerp(0.29, 0.34, u), lerp(2.05, 1.85, u)];
+        fov = 33;
+      } else if (t < 6.00) {
+        // Shot 2: Pure-Quad Laser Topology Genesis Scan (low rolling front-side sweep)
+        const u = smoothstep((t - 3.60) / 2.40);
+        eye = [lerp(-3.45, -4.25, u), lerp(0.62, 0.98, u), lerp(3.75, 1.65, u)];
+        look = [0.0, lerp(0.45, 0.52, u), lerp(0.45, -0.25, u)];
+        fov = 36;
+        roll = lerp(-0.03, 0.02, u);
+      } else if (t < 7.68) {
+        // Shot 3: Over-fender GT3 Louvers & Twin V8 Hood Ducts tension push
+        const u = expoIn((t - 6.00) / 1.68) * 0.45 + 0.55 * ((t - 6.00) / 1.68);
+        eye = [lerp(-1.32, -0.78, u), lerp(0.95, 1.12, u), lerp(2.35, 1.25, u)];
+        look = [lerp(-0.15, 0.0, u), lerp(0.64, 0.82, u), lerp(1.15, 0.25, u)];
+        fov = lerp(35, 40, u);
+      } else if (t < 8.40) {
+        // Shot 4: DEAD-STILL Pre-Drop Shark-Nose Predator Stare (0.0 px/frame rest!)
+        eye = [0.0, 0.35, 4.35];
+        look = [0.0, 0.36, 1.50];
+        fov = 32;
+        roll = 0;
+      } else if (t < 10.32) {
+        // Shot 5: MAIN BEAT DROP! Ultra-low '贴地飞行' Front-3/4 Rolling Hero + Whip-Zoom into Front Wheel!
+        const u = (t - 8.40) / 1.92;
+        if (u < 0.80) {
+          const ug = smoothstep(u / 0.80);
+          eye = [lerp(-3.55, -3.15, ug), lerp(0.24, 0.32, ug), lerp(4.35, 3.65, ug)];
+          look = [0.05, 0.44, lerp(0.40, 0.65, ug)];
+          fov = 38;
+          roll = -0.085; // Dynamic -4.8 deg cinema Dutch roll!
+        } else {
+          // Exponential Speed-Ramp Whip-Zoom diving straight into FL 20-spoke wheel!
+          const uw = expoIn((u - 0.80) / 0.20);
+          eye = [lerp(-3.15, -1.75, uw), lerp(0.32, 0.28, uw), lerp(3.65, 1.58, uw)];
+          look = [lerp(0.05, -0.85, uw), lerp(0.44, 0.34, uw), lerp(0.65, 1.44, uw)];
+          fov = lerp(38, 44, uw);
+          roll = lerp(-0.085, -0.03, uw);
+        }
+      } else if (t < 12.24) {
+        // Shot 6: Shape-Match Cut framing BOTH Spinning 20-Spoke Rim & Side-Exhaust Flames -> Speed-Ramp along Venturi Door!
+        const u = speedRampS((t - 10.32) / 1.92, 0.24);
+        eye = [lerp(-2.08, -2.32, u), lerp(0.28, 0.56, u), lerp(1.22, -0.95, u)];
+        look = [lerp(-0.88, -0.75, u), lerp(0.28, 0.52, u), lerp(1.16, -1.15, u)];
+        fov = lerp(37, 38, u);
+        roll = lerp(0.04, -0.05, u);
+      } else if (t < 13.20) {
+        // Shot 7A: Staccato Hit 1 — Swan-Neck Dual-Element Carbon Rear Wing Macro
+        const u = expoOut((t - 12.24) / 0.96);
+        eye = [lerp(1.75, 1.52, u), lerp(1.26, 1.20, u), lerp(-3.15, -2.85, u)];
+        look = [0.15, 1.12, -2.15];
+        fov = 32;
+        roll = 0.045;
+      } else if (t < 14.16) {
+        // Shot 7B: Staccato Hit 2 — Ultra-Low 6-Fin Rear Diffuser, FIA Rain-Light & Crimson Horizon Bar!
+        const u = expoOut((t - 13.20) / 0.96);
+        eye = [lerp(-0.95, 0.75, u * 0.45), lerp(0.24, 0.30, u), lerp(-4.45, -4.05, u)];
+        look = [0.0, 0.46, -2.15];
+        fov = 37;
+        roll = -0.035;
+      } else if (t < 16.80) {
+        // Shot 8: Bullet-Time 80-Part CAD Explosion (14.16-15.12) -> SLAM Reassembly & 4-Livery Strobe Orbit!
+        if (t < 15.12) {
+          const u = smoothstep((t - 14.16) / 0.96);
+          eye = [lerp(5.25, 5.65, u), lerp(2.05, 2.35, u), lerp(-4.55, 1.65, u)];
+          look = [0.0, 0.62, 0.0];
+          fov = 39;
+          roll = 0.025;
+        } else {
+          const u = speedRampS((t - 15.12) / 1.68, 0.30);
+          eye = [lerp(4.45, 3.85, u), lerp(1.15, 0.84, u), lerp(3.05, -4.45, u)];
+          look = [0.0, 0.48, 0.0];
+          fov = 38;
+          roll = lerp(0.06, -0.05, u);
+        }
+      } else if (t < 18.80) {
+        // Shot 9: Sweeping Side-Profile to Hero 3/4 Braking Orbit (Glowing Red-Hot Carbon-Ceramic Rotors!)
+        const u = smoothstep((t - 16.80) / 2.00);
+        const ang = lerp(-2.35, -0.72, u);
+        const rad = lerp(6.65, 5.45, u);
+        eye = [Math.sin(ang) * rad, lerp(0.62, 0.96, u), Math.cos(ang) * rad];
+        look = [0.0, lerp(0.46, 0.48, u), 0.04];
+        fov = 35;
+        roll = 0.0;
+      } else {
+        // Shot 10 & 11: DEAD-STILL Planted Hero Silhouette Hold (18.80 - 22.40s) -> End Card (22.40 - 24.00s)
+        const ang = -0.72;
+        const rad = 5.45;
+        eye = [Math.sin(ang) * rad, 0.96, Math.cos(ang) * rad];
+        look = [0.0, 0.48, 0.04];
+        fov = 35;
+        roll = 0.0;
+      }
+
+      // Add deterministic bass-drop impact camera shake (strictly zero during still holds!)
+      const isStillHold = (t < 1.50) || (t >= 7.68 && t < 8.40) || (t >= 18.80);
+      if (!isStillHold) {
+        const sh = dampedShake(t, IMPACT_TIMES, 0.042, 9.5);
+        eye[0] += sh.sx;
+        eye[1] += sh.sy;
+        roll += sh.sr;
+      }
+
+      return { eye, look, fov, roll };
+    }
+
+    // =========================================================================
+    // 7. Master Frame Evaluator: window.__seek(t)
+    // =========================================================================
+    const introCard = document.getElementById("intro-card");
+    const predropStamp = document.getElementById("predrop-stamp");
+    const biliCallout = document.getElementById("bili-callout");
+    const coTitle = document.getElementById("co-title");
+    const coSpec = document.getElementById("co-spec");
+    const techHud = document.getElementById("tech-hud");
+    const hudL1 = document.getElementById("hud-l1");
+    const hudL2 = document.getElementById("hud-l2");
+    const cinemaSub = document.getElementById("cinema-sub");
+    const endCard = document.getElementById("end-card");
+    const flashLayer = document.getElementById("flash-layer");
+
+    const tmpDelta = new THREE.Vector3();
+    const spinAxisX = new THREE.Vector3(1, 0, 0);
+    const spinQuat = new THREE.Quaternion();
+
+    window.__seek = function(rawT) {
+      const t = clamp(rawT, 0.0, DUR);
+
+      // --- 1. Camera Placement & Bank Roll ---
+      const cam = evalCamera(t);
+      camera.fov = cam.fov;
+      camera.updateProjectionMatrix();
+      camera.position.set(cam.eye[0], cam.eye[1], cam.eye[2]);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(cam.look[0], cam.look[1], cam.look[2]);
+      if (Math.abs(cam.roll) > 1e-5) {
+        const viewDir = new THREE.Vector3(...cam.look).sub(camera.position).normalize();
+        camera.up.applyAxisAngle(viewDir, cam.roll);
+        camera.lookAt(cam.look[0], cam.look[1], cam.look[2]);
+      }
+
+      // --- 2. Road Scroll, Streaming Light Portals & Spinning 20-Spoke Wheels ---
+      const dist = getRoadDistance(t);
+      // Road plane UVs scroll smoothly backward
+      roadTex.offset.y = -(dist * 0.22) % 1.0;
+
+      // Overhead light portals only active during dynamic driving acts (3.60-7.68 & 8.40-20.16)
+      const portalsActive = (t >= 3.60 && t < 7.68) || (t >= 8.40 && t < 18.80);
+      portalGroup.visible = portalsActive;
+      if (portalsActive) {
+        const totalSpan = PORTAL_COUNT * PORTAL_SPACING;
+        const shift = dist % PORTAL_SPACING;
+        for (let i = 0; i < PORTAL_COUNT; i++) {
+          let pz = 18.0 - i * PORTAL_SPACING - shift;
+          if (pz < -totalSpan * 0.5) pz += totalSpan;
+          portalMeshes[i].position.z = pz;
+        }
+      }
+
+      // Wheel rotation around cambered axle (R_avg = 0.35m) + Cold-start V8 bark chassis shudder!
+      const wheelTheta = dist / 0.350;
+      for (const sw of spinningWheels) {
+        spinQuat.setFromAxisAngle(spinAxisX, sw.isLeft ? -wheelTheta : wheelTheta);
+        sw.obj.quaternion.copy(sw.origQuat).multiply(spinQuat);
+      }
+
+      // Subtle V8 engine cold-start bark torque rock at 1.92 - 2.45s
+      if (t >= 1.92 && t < 2.55) {
+        const u = (t - 1.92) / 0.63;
+        carGroup.rotation.z = 0.014 * Math.exp(-5.0 * u) * Math.sin(38.0 * u);
+      } else {
+        carGroup.rotation.z = 0.0;
+      }
+
+      // --- 3. Act I Sequential LED Ignition & Studio Darkness Curve ---
+      const drlOn = t < 1.55 ? 0.0 : smoothstep((t - 1.55) / 0.32);
+      const projOn = t < 2.15 ? 0.0 : smoothstep((t - 2.15) / 0.25);
+      const ambOn = t < 2.60 ? 0.0 : smoothstep((t - 2.60) / 0.22);
+      const tailOn = t < 2.00 ? 0.0 : smoothstep((t - 2.00) / 0.40);
+
+      if (frontDrlMat) frontDrlMat.emissiveIntensity = 4.6 * drlOn;
+      if (frontProjMat) frontProjMat.emissiveIntensity = 5.0 * projOn;
+      if (frontAmberMat) frontAmberMat.emissiveIntensity = 3.8 * ambOn;
+      if (rearRedMat) {
+        const pulse = (t >= 13.20 && t < 14.16) ? (1.0 + 0.25 * Math.sin(2 * Math.PI * 12 * t)) : 1.0;
+        rearRedMat.emissiveIntensity = 3.4 * tailOn * pulse;
+      }
+      headGlowLight.intensity = 2.0 * drlOn;
+      tailGlowLight.intensity = 2.4 * tailOn;
+
+      // Studio ambient & key lighting ramps up from pitch-black cold start -> full drop -> moody outro silhouette!
+      let studioDim = 1.0;
+      if (t < 3.60) {
+        studioDim = 0.08 + 0.28 * smoothstep((t - 1.65) / 1.85);
+      } else if (t >= 7.68 && t < 8.40) {
+        studioDim = 0.16; // Moody dark pre-drop predator stare!
+      } else if (t >= 18.80) {
+        studioDim = lerp(0.85, 0.42, smoothstep((t - 18.80) / 0.15));
+      }
+      keyLight.intensity = 2.25 * studioDim;
+      rimLight.intensity = 1.90 * (0.25 + 0.75 * studioDim);
+      renderer.toneMappingExposure = 0.85 + 0.36 * studioDim;
+
+      // --- 4. Act II Pure-Quad Laser Topology Genesis Scan (3.60 - 6.00s) & Bullet-Time Wireframe ---
+      if (t >= 3.60 && t < 6.00) {
+        const uScan = smoothstep((t - 3.66) / 2.18);
+        const scanZ = lerp(2.62, -2.62, uScan);
+        // PBR visible BEHIND scan wave (z >= scanZ -> normal (0,0,1), constant = -scanZ)
+        clipPbrPlane.constant = -scanZ;
+        // Pure-Quad Wireframe visible AHEAD of scan wave (z <= scanZ -> normal (0,0,-1), constant = +scanZ)
+        clipWirePlane.constant = scanZ;
+        wireScanMat.opacity = 0.85;
+        for (const p of partList) {
+          if (p.wireLine) p.wireLine.visible = true;
+        }
+        laserPlaneGroup.visible = uScan > 0.01 && uScan < 0.99;
+        laserPlaneGroup.position.z = scanZ;
+      } else if (t >= 14.16 && t < 15.12) {
+        // Bullet-Time 80-Part CAD Explosion: show BOTH PBR and glowing cyan Pure-Quad Wireframe!
+        clipPbrPlane.constant = 100;
+        clipWirePlane.constant = 100;
+        wireScanMat.opacity = 0.45 * Math.sin(Math.PI * ((t - 14.16) / 0.96));
+        for (const p of partList) {
+          if (p.wireLine) p.wireLine.visible = true;
+        }
+        laserPlaneGroup.visible = false;
+      } else {
+        clipPbrPlane.constant = 100;
+        laserPlaneGroup.visible = false;
+        for (const p of partList) {
+          if (p.wireLine) p.wireLine.visible = false;
+        }
+      }
+
+      // --- 5. Bullet-Time 80-Part Engineering Explosion (14.16 - 15.20s) ---
+      let expAmt = 0.0;
+      if (t >= 14.16 && t < 15.12) {
+        expAmt = 0.62 * expoOut((t - 14.16) / 0.82);
+      } else if (t >= 15.12 && t < 15.21) {
+        expAmt = 0.62 * (1.0 - expoOut((t - 15.12) / 0.09)); // Violent 90ms titanium slam reassembly!
+      }
+      for (const p of partList) {
+        const [dx, dy, dz] = p.meta.explodeOffset;
+        tmpDelta.set(dx * expAmt, dy * expAmt, dz * expAmt);
+        for (const mn of p.meshNodes) {
+          const localD = tmpDelta.clone().applyQuaternion(mn.parentInvQuat);
+          mn.obj.position.copy(mn.origPos).add(localD);
+        }
+        if (p.wireLine) p.wireLine.position.copy(tmpDelta);
+      }
+
+      // --- 6. Live Metallic Livery Beat-Strobe (15.12 - 16.80s) ---
+      let paintCol = LIVERY_COLORS[0];
+      if (t >= 15.12 && t < 15.36) paintCol = LIVERY_COLORS[1];      // Pearl White
+      else if (t >= 15.36 && t < 15.60) paintCol = LIVERY_COLORS[2]; // Gazoo Crimson
+      else if (t >= 15.60 && t < 15.84) paintCol = LIVERY_COLORS[3]; // Electric Blue
+      else paintCol = LIVERY_COLORS[0];                              // Liquid Titanium
+      for (const pm of paintMats) pm.color.copy(paintCol);
+
+      // --- 7. Twin V8 Exhaust Afterburner Flames & Glowing Carbon-Ceramic Brake Rotors ---
+      let flameGain = 0.0;
+      for (const [ft, dur] of [[10.33, 0.13], [10.47, 0.12], [17.76, 0.14], [18.84, 0.13]]) {
+        const dt = t - ft;
+        if (dt >= 0 && dt < dur) {
+          flameGain = Math.max(flameGain, Math.sin(Math.PI * (dt / dur)));
+        }
+      }
+      flameGroup.visible = flameGain > 0.02;
+      if (flameGroup.visible) {
+        for (const fg of [...sideFlames, ...rearFlames]) {
+          fg.scale.set(0.85 + 0.3 * flameGain, 0.4 + 0.95 * flameGain, 0.85 + 0.3 * flameGain);
+        }
+      }
+
+      // Glowing Red-Hot Carbon-Ceramic Brake Discs under heavy 240->0 km/h braking (16.95 - 19.65s)!
+      let rotorGlow = 0.0;
+      if (t >= 16.90 && t < 18.78) {
+        rotorGlow = 4.2 * Math.sin(Math.PI * clamp01((t - 16.90) / 1.88)) ** 1.2;
+      }
+      for (const rm of rotorMats) rm.emissiveIntensity = rotorGlow;
+
+      // --- 8. Beat-Drop Exposure Flash Overlay ---
+      let flashOp = 0.0;
+      for (const [ft, strength, decayDur] of [
+        [8.40, 0.58, 0.22],
+        [10.32, 0.24, 0.14],
+        [12.24, 0.20, 0.12],
+        [13.20, 0.20, 0.12],
+        [14.16, 0.28, 0.16],
+        [15.12, 0.52, 0.20],
+        [15.36, 0.18, 0.10],
+        [15.60, 0.18, 0.10],
+        [15.84, 0.22, 0.12],
+        [16.80, 0.26, 0.18],
+      ]) {
+        const dt = t - ft;
+        if (dt >= 0 && dt < decayDur) {
+          flashOp = Math.max(flashOp, strength * Math.pow(1.0 - dt / decayDur, 2.0));
+        }
+      }
+      flashLayer.style.opacity = flashOp.toFixed(3);
+
+      // --- 9. Bilibili Editorial Typography, Callouts & Telemetry Overlays ---
+      introCard.style.display = t < 1.50 ? "flex" : "none";
+      if (t < 1.50) {
+        const fadeIn = smoothstep((t - 0.12) / 0.35);
+        const fadeOut = 1.0 - smoothstep((t - 1.22) / 0.25);
+        introCard.style.opacity = (fadeIn * fadeOut).toFixed(3);
+      }
+
+      predropStamp.style.display = (t >= 7.82 && t < 8.39) ? "block" : "none";
+
+      // Bilibili yellow-bar corner callout badge during Main Drop & Aero Showcase
+      if (t >= 8.48 && t < 10.15) {
+        biliCallout.style.display = "flex";
+        coTitle.innerHTML = "<span>「</span>AETHER GT-V8<span>」</span>";
+        coSpec.textContent = "4.0T V8 前中置宽体超跑 · 2090MM WIDEBODY";
+      } else if (t >= 10.38 && t < 12.05) {
+        biliCallout.style.display = "flex";
+        coTitle.innerHTML = "<span>「</span>20 辐深凹锻造轮毂<span>」</span>";
+        coSpec.textContent = "六活塞碳陶刹车系统 · 侧出烧蓝钛合金双排气";
+      } else if (t >= 12.26 && t < 14.12) {
+        biliCallout.style.display = "flex";
+        coTitle.innerHTML = "<span>「</span>FIA GT3 空力套件<span>」</span>";
+        coSpec.textContent = "天鹅颈双元素碳纤维尾翼 · 六鳍片地面效应扩散器";
+      } else {
+        biliCallout.style.display = "none";
+      }
+
+      // Top-Right Technical Modeling Telemetry HUD
+      if (t >= 3.68 && t < 5.92) {
+        techHud.style.display = "block";
+        hudL1.textContent = "LASER TOPOLOGY // 100% PURE QUADS";
+        hudL2.textContent = "39,016 CONTROL QUADS → 1,248,512 SUBD TRIS";
+      } else if (t >= 14.18 && t < 15.10) {
+        techHud.style.display = "block";
+        hudL1.textContent = "EXPLODED CAD // 80 NAMED OBJECTS";
+        hudL2.textContent = "6 OUTLINER COLLECTIONS · NON-DESTRUCTIVE SUBSURF";
+      } else {
+        techHud.style.display = "none";
+      }
+
+      // Bottom Widescreen English Editorial Subtitle during Act II & Act IV
+      if (t >= 3.80 && t < 5.85) {
+        cinemaSub.style.display = "block";
+        cinemaSub.textContent = "EVERY CURVE SCULPTED IN BLENDER 5.3 — ZERO TRIANGLES, PURE AERODYNAMICS";
+      } else if (t >= 17.00 && t < 18.78) {
+        cinemaSub.style.display = "block";
+        cinemaSub.textContent = "LONG-HOOD FRONT-MID V8 PROPORTIONS — BUILT TO OWN THE APEX";
+      } else {
+        cinemaSub.style.display = "none";
+      }
+
+      // Ending Lockup Card (22.40 - 24.00s)
+      endCard.style.display = t >= 22.40 ? "flex" : "none";
+      if (t >= 22.40) {
+        endCard.style.opacity = smoothstep((t - 22.40) / 0.25).toFixed(3);
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    // =========================================================================
+    // 8. Screen-Space Motion Estimator: window.__motion(t0, t1) for 180° Shutter
+    // =========================================================================
+    const SAMPLE_PTS_3D = [
+      new THREE.Vector3(0, 0.35, 2.35),
+      new THREE.Vector3(0, 0.75, -2.25),
+      new THREE.Vector3(-0.95, 0.34, 1.44),
+      new THREE.Vector3(0.95, 0.36, -1.30),
+      new THREE.Vector3(0, 1.12, 0.15),
+    ];
+
+    function projectPointsAt(ts) {
+      const c = evalCamera(ts);
+      camera.fov = c.fov;
+      camera.updateProjectionMatrix();
+      camera.position.set(c.eye[0], c.eye[1], c.eye[2]);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(c.look[0], c.look[1], c.look[2]);
+      camera.updateMatrixWorld(true);
+      return SAMPLE_PTS_3D.map((p) => {
+        const v = p.clone().project(camera);
+        return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H];
+      });
+    }
+
+    window.__motion = function(t0, t1) {
+      // Dead-still holds skip multi-sample shutter for razor crispness & fast render
+      if (t1 <= 1.50 || (t0 >= 7.68 && t1 <= 8.40) || t0 >= 18.82) return 0.0;
+      const p0 = projectPointsAt(t0);
+      const p1 = projectPointsAt(t1);
+      let maxPx = 0.0;
+      for (let i = 0; i < p0.length; i++) {
+        const d = Math.hypot(p1[i][0] - p0[i][0], p1[i][1] - p0[i][1]);
+        if (d > maxPx) maxPx = d;
+      }
+      // Also trigger motion blur whenever car speed > 10 m/s (spinning wheels & road streaks!)
+      const spdPx = speedMetersPerSec(0.5 * (t0 + t1)) * 1.4;
+      return Math.max(maxPx, spdPx);
+    };
+
+    // Interactive browser preview support (?play)
+    if (location.search.includes("play")) {
+      window.__ready.then(() => {
+        const tStart = performance.now();
+        const tick = (now) => {
+          const ts = ((now - tStart) / 1000) % DUR;
+          window.__seek(ts);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+  </script>
+</body>
+</html>

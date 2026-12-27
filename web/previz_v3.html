@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether GT-V8 · 导演剪辑版 v3.96（FH6/NFS高速动态追拍抖动 + 高精FIA GT3座舱 + 湾岸雨夜）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./previz.css?v=395" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Main 2.39:1 Anamorphic Cinema Stage -->
+  <div id="stage-shell">
+    <div id="cinema-frame">
+      <canvas id="webgl"></canvas>
+      <!-- Subtle Cinema Vignette, Rain-Lens Bokeh & Impact/Iris Flash Layer -->
+      <div id="vignette"></div>
+      <div id="rain-lens-overlay"></div>
+      <div id="flash-overlay"></div>
+      <div id="fade-overlay"></div>
+
+      <!-- Optional Split-Screen Divider Lines (shown automatically during Bar 08 & Bar 17) -->
+      <div id="split-triptych-lines" class="hidden">
+        <div class="v-line" style="left:33.333%"></div>
+        <div class="v-line" style="left:66.666%"></div>
+      </div>
+      <div id="split-dual-line" class="hidden"></div>
+
+      <!-- Floating Live Shot & Beat HUD inside Frame (hideable in Clean Cinema Mode) -->
+      <div id="shot-hud">
+        <div class="hud-left">
+          <span class="act-badge" id="hud-act">ACT I · 勒芒风洞机库</span>
+          <span class="bar-badge" id="hud-bar">BAR 00 / 20</span>
+          <div class="beat-dots" id="beat-dots">
+            <span class="b-dot active">1</span>
+            <span class="b-dot">2</span>
+            <span class="b-dot">3</span>
+            <span class="b-dot">4</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="shot-title" id="hud-title">勒芒风洞机库顶灯扫光唤醒 · Cyber-Hook 点亮</div>
+          <div class="shot-trans" id="hud-trans">转场手法：黑场淡入 + 机库顶置桁架灯带扫光</div>
+        </div>
+        <div class="hud-right">
+          <span class="mood-pill" id="hud-mood">GT3 厂队风洞机库</span>
+        </div>
+      </div>
+
+      <!-- Center Big Play CTA before first playback -->
+      <button id="big-play-overlay" title="点击开始同步原曲 + 真实 V8 声浪播放 45 秒导演预演 v3.9">
+        <span class="play-icon">▶</span>
+        <span class="play-text">播放 45s 导演剪辑预演 v3.96 · FH6/NFS 双频高速追拍抖动 + 高精 FIA GT3 座舱</span>
+        <span class="play-sub">参考地平线6/NFS 动态视角重构 B05-B10：15-25Hz 平行气动微颤(地平线锁稳) + 0.5Hz 弹性摇臂呼吸 + 升挡弹性回拉与高速动态 FOV</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <div class="loader-title">正在加载 Aether GT-V8 高精 FIA GT3 座舱内饰 + 稳态物理避震 + 湾岸雨夜</div>
+      <div class="loader-sub" id="loader-status">加载 152 部件高精座舱超跑、湾岸雨夜与日光馆烧胎烟雾粒子、PBR 贴图与双轨音频...</div>
+    </div>
+  </div>
+
+  <!-- Top Compact Navigation & Version Switcher -->
+  <header id="top-nav">
+    <div class="nav-brand">
+      <span class="pill-cyan">V3.96 · FH6 CHASE CAM</span>
+      <div>
+        <h1>Aether GT-V8 · FH6/NFS 双频高速动态追拍 + 高精 FIA GT3 座舱 (v3.96)</h1>
+        <p>B05-B10 双频高速抖动（15-25Hz平行气动微颤 + 0.5Hz弹性呼吸 + 升挡FOV拉扯，彻底消除2-6Hz晕动）</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="ver-switcher" title="一键切换已保存的 v2 极简影棚版 与 新版 v3.96 高速动态追拍版">
+        <a href="./previz.html?v=142" class="ver-tab">v2 影棚版</a>
+        <a href="./previz_v3.html?v=397" class="ver-tab active">v3.96 高速追拍版</a>
+      </div>
+      <a href="./index.html?v=182" class="nav-link">3D 检视台</a>
+      <button id="btn-clean-mode" class="nav-btn">纯净全屏 (H)</button>
+    </div>
+  </header>
+
+  <!-- Bottom Interactive 21-Bar Beat Timeline & Playback Console -->
+  <footer id="timeline-dock">
+    <div class="transport-row">
+      <div class="transport-left">
+        <button id="btn-play" class="ctrl-btn primary">▶ 播放 (Space)</button>
+        <button id="btn-restart" class="ctrl-btn">⏮ 重头播放</button>
+        <button id="btn-prev-bar" class="ctrl-btn">◀ 上一小节</button>
+        <button id="btn-next-bar" class="ctrl-btn">下一小节 ▶</button>
+        <span class="time-readout" id="time-readout">00.00s / 45.00s</span>
+      </div>
+      <div class="transport-right">
+        <div class="audio-mode-group" id="audio-mode-group" title="切换双轨混音、纯试听 V8 声浪或纯原曲">
+          <button class="audio-pill active" data-amode="mix">混音(曲+浪)</button>
+          <button class="audio-pill" data-amode="v8">纯听 V8 声浪</button>
+          <button class="audio-pill" data-amode="bgm">纯原曲</button>
+        </div>
+        <label class="vol-wrap">
+          <span>原曲</span>
+          <input type="range" id="slider-vol" min="0" max="100" value="78" />
+        </label>
+        <label class="vol-wrap sfx-vol">
+          <span>V8 声浪</span>
+          <input type="range" id="slider-sfx" min="0" max="100" value="85" />
+        </label>
+        <label class="chk-inline">
+          <input type="checkbox" id="chk-loop" />
+          <span>循环</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Continuous Progress Scrubber -->
+    <div class="scrub-wrap" id="scrub-wrap">
+      <div class="scrub-track">
+        <div class="scrub-fill" id="scrub-fill"></div>
+        <div class="scrub-head" id="scrub-head"></div>
+      </div>
+    </div>
+
+    <!-- 21 Clickable 4/4 Bar Cards (Jump Instantly to Any Transition!) -->
+    <div class="bars-strip" id="bars-strip"></div>
+  </footer>
+
+  <audio id="bgm-audio" src="./audio/bgm_25_70_faded.mp3?v=370" preload="auto"></audio>
+  <audio id="sfx-audio" src="./audio/v8_exhaust_45s.mp3?v=370" preload="auto"></audio>
+  <script type="module" src="./previz_v3.js?v=397"></script>
+</body>
+</html>
